@@ -370,6 +370,65 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 .ostats span{font-size:13px;color:var(--muted);font-weight:700}
 @media (max-width:520px){.ostats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){#boardToast{transition:none}}
+
+/* 10. 사운드 토글 · 단계별 이동 · UX 안내 카드 · 빠른 도움말 */
+.snd-btn{background:#232d45;color:var(--chalk);border-color:#53638a;padding:5px 10px;font-size:13px;border-radius:8px;white-space:nowrap}
+.snd-btn:hover:not(:disabled){background:#324061}
+.snd-btn.off{opacity:.55;background:#141a26;color:#9aa5bb}
+.hint-card{border-radius:10px;padding:10px 12px;background:#fffdf7;border:2px solid #d8d1bf;border-left:6px solid var(--ink);box-shadow:0 2px 0 rgba(24,29,39,.08)}
+.hint-card.ph-setup{border-left-color:var(--moon);background:#fdfbf3}
+.hint-card.ph-roll{border-left-color:var(--tape);background:#fffbe9}
+.hint-card.ph-move{border-left-color:var(--go);background:#f2fcf5}
+.hint-card.ph-build{border-left-color:#3b82f6;background:#f4f8ff}
+.hint-card.ph-police{border-left-color:var(--siren-b);background:#eff4ff}
+.hint-card.ph-flash{border-left-color:var(--siren-r);background:#fff1f2}
+#hint .hint-title{font-size:15.5px;font-weight:900;color:var(--ink);line-height:1.35;margin-bottom:2px}
+#hint .hint-sub{font-size:13.5px;color:#3e454e;line-height:1.5}
+.walk-bar{display:none;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;padding-top:8px;border-top:1.5px dashed #cfc7b2}
+.walk-bar.on{display:flex}
+.walk-rem{font-size:13.5px;font-weight:900;color:#14532d;background:#dcfce7;border:1.5px solid #22c55e;border-radius:999px;padding:2px 10px}
+.walk-bar button{padding:5px 10px;font-size:13px;border-radius:7px;background:#fff}
+.walk-bar button:hover:not(:disabled){background:#fff3c4}
+.hint-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.qhelp-btn{background:#f1ece0;border-color:#9e9785;padding:5px 10px;font-size:13px;border-radius:7px;color:var(--ink)}
+.qhelp-btn.on{background:var(--ink);color:var(--tape);border-color:var(--ink)}
+.qcancel-btn{background:#fee2e2;border-color:#dc2626;color:#991b1b;padding:5px 10px;font-size:13px;border-radius:7px}
+.qcancel-btn:hover:not(:disabled){background:#fecaca}
+.qhelp-panel{display:none;margin-top:8px;padding:10px 12px;border-radius:8px;background:#f4efe2;border:1.5px dashed #8a826f;font-size:13.5px;line-height:1.55;color:#2c323b}
+.qhelp-panel.on{display:block}
+.qhelp-panel .qh-h{font-weight:900;color:var(--ink);margin-bottom:4px}
+.qhelp-panel ul{margin:4px 0 0;padding-left:18px}
+.qhelp-panel li{margin:3px 0}
+.qhelp-panel .qh-ok{color:#15803d;font-weight:900}
+.qhelp-panel .qh-no{color:#6b7280}
+#actions .act-res .act-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:900}
+#actions .act-res .ready-tag{display:none;font-size:11px;font-weight:900;padding:1px 7px;border-radius:999px;background:#dcfce7;color:#14532d;border:1.5px solid #22c55e;white-space:nowrap}
+#actions .act-res.ready{border-color:#16a34a;background:#f6fef9;box-shadow:0 2px 0 rgba(22,163,74,.2)}
+#actions .act-res.ready .ready-tag{display:inline-block}
+#actions .act-res.on .ready-tag{background:var(--tape);color:var(--ink);border-color:var(--tape)}
+#actions button.cta-pulse:not(:disabled){animation:ctaPulse 1.15s infinite alternate}
+@keyframes ctaPulse{from{box-shadow:0 0 0 0 rgba(247,197,43,.55)}to{box-shadow:0 0 0 6px rgba(74,222,128,.35)}}
+
+/* 한 칸씩 이동 보드 표시 */
+.cell.target.step-next .blk{box-shadow:0 0 0 4px var(--go),inset 0 0 0 999px rgba(74,222,128,.36);animation:stepGlow .85s ease-in-out infinite alternate}
+.cell.target.step-last .blk{box-shadow:0 0 0 4px #facc15,inset 0 0 0 999px rgba(74,222,128,.48)}
+@keyframes stepGlow{from{filter:brightness(1)}to{filter:brightness(1.08)}}
+.cell.walk-prev{cursor:pointer}
+.cell.walk-prev .blk{box-shadow:0 0 0 3px #f59e0b,inset 0 0 0 999px rgba(245,158,11,.18)}
+.cell.walk-start .blk{outline:3px dashed rgba(255,255,255,.85);outline-offset:-4px}
+.step-chip{position:absolute;right:5%;top:5%;z-index:2;background:var(--ink);color:#86efac;border:1.5px solid #4ade80;border-radius:999px;padding:1px 6px;font-size:clamp(10px,2.1vw,12px);font-weight:900;line-height:1.25;pointer-events:none;box-shadow:0 1px 0 rgba(0,0,0,.4)}
+.cell.target.step-last .step-chip{background:var(--tape);color:var(--ink);border-color:var(--ink)}
+
+/* 빠른 도움말 탭 */
+.help-now{padding:11px 14px;border-radius:10px;background:#fffbe9;border:2px solid var(--tape);border-left:7px solid var(--tape);margin-bottom:12px;color:var(--ink)}
+.help-now b{font-size:16px;display:block;margin-bottom:3px}
+.help-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.help-steps div{background:#fffdf7;border:2px solid #ddd5c1;border-top:4px solid var(--ink);border-radius:9px;padding:8px 10px;font-size:13.5px}
+.help-steps div b{display:block;font-size:14.5px;margin-bottom:2px}
+.help-keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.help-keys span{background:var(--ink);color:var(--tape);border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700}
+@media (max-width:640px){.help-steps{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.cell.target.step-next .blk,#actions button.cta-pulse:not(:disabled){animation:none}}
 </style>
 </head>
 <body>
@@ -469,8 +528,11 @@ button.primary:hover:not(:disabled){background:#ffd75a}
     <span class="title display">🌙 도망자</span>
     <span id="roundInfo"></span>
     <span class="grow"></span>
+    <button type="button" id="btnBgm" class="snd-btn" onclick="toggleBgm()" title="배경음악 켜기/끄기">🎵 배경음</button>
+    <button type="button" id="btnSfx" class="snd-btn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button>
     <label><input type="checkbox" id="chkThink" checked onchange="render()"> 경찰 생각 보기</label>
     <label><input type="checkbox" id="chkFast"> 컴퓨터 빠르게</label>
+    <button onclick="openRules('help')">❓ 도움말</button>
     <button onclick="openRules('ai')">🤖 AI 원리</button>
     <button onclick="openRules('rules')">📖 규칙</button>
     <button onclick="toMenu()">메뉴</button>
@@ -487,16 +549,24 @@ button.primary:hover:not(:disabled){background:#ffd75a}
       <div id="turnBand" class="display"></div>
       <div id="phaseBar"></div>
       <section>
-        <div id="hint"></div>
+        <div id="hintBox" class="hint-card">
+          <div id="hint"></div>
+          <div id="walkBar" class="walk-bar"></div>
+          <div class="hint-tools">
+            <button type="button" id="btnQuickHelp" class="qhelp-btn" onclick="toggleQuickHelp()">❓ 지금 할 수 있는 행동 보기</button>
+            <button type="button" id="btnCancelMode" class="qcancel-btn" onclick="cancelActionMode()" style="display:none">❌ 선택 취소 (Esc)</button>
+          </div>
+          <div id="quickHelp" class="qhelp-panel"></div>
+        </div>
         <div id="dice"></div>
         <div id="actions">
           <button id="btnRoll" class="primary act-turn" onclick="onRoll()">🎲 주사위 굴리기</button>
           <button id="btnEnd" class="act-turn" onclick="onEnd()">✅ 차례 끝</button>
           <div class="act-lbl">자원으로 전략 행동</div>
-          <button id="btnWall" class="act-res" onclick="onWallMode()">🧱 벽 세우기<span class="sub" id="subWall">🌲1 🟤1 ⚙️1</span></button>
-          <button id="btnBuy" class="act-res" onclick="onBuyMode()">➕ 동료 합류<span class="sub" id="subBuy">5종류 각 2장</span></button>
-          <button id="btnBait" class="act-res" onclick="onBaitMode()">📢 양 사이렌 유인<span class="sub" id="subBait">🌾1 🐑1 · 경찰 1명</span></button>
-          <button id="btnTrade" class="act-res" onclick="onTradeMode()">🔄 야시장 3:1 교환<span class="sub" id="subTrade">같은 자원 3 → 1</span></button>
+          <button id="btnWall" class="act-res" onclick="onWallMode()"><span class="act-top"><span>🧱 벽 세우기</span><span class="ready-tag" id="tagWall">가능!</span></span><span class="sub" id="subWall">🌲1 🟤1 ⚙️1</span></button>
+          <button id="btnBuy" class="act-res" onclick="onBuyMode()"><span class="act-top"><span>➕ 동료 합류</span><span class="ready-tag" id="tagBuy">가능!</span></span><span class="sub" id="subBuy">5종류 각 2장</span></button>
+          <button id="btnBait" class="act-res" onclick="onBaitMode()"><span class="act-top"><span>📢 양 사이렌 유인</span><span class="ready-tag" id="tagBait">가능!</span></span><span class="sub" id="subBait">🌾1 🐑1 · 경찰 1명</span></button>
+          <button id="btnTrade" class="act-res" onclick="onTradeMode()"><span class="act-top"><span>🔄 야시장 3:1 교환</span><span class="ready-tag" id="tagTrade">가능!</span></span><span class="sub" id="subTrade">같은 자원 3 → 1</span></button>
         </div>
         <div id="tradePanel"></div>
       </section>
@@ -510,9 +580,33 @@ button.primary:hover:not(:disabled){background:#ffd75a}
   <div class="box"><div class="tape"></div>
     <h2 class="display">도망자 안내서</h2>
     <div class="rtabs" role="tablist">
+      <button data-tab="help" role="tab" onclick="setRuleTab('help')">❓ 빠른 도움말</button>
       <button data-tab="rules" role="tab" onclick="setRuleTab('rules')">📖 게임 규칙</button>
       <button data-tab="story" role="tab" onclick="setRuleTab('story')">🌙 축제 스토리</button>
       <button data-tab="ai" role="tab" onclick="setRuleTab('ai')">🤖 AI 원리 (발표용)</button>
+    </div>
+
+    <div class="rpane" id="rpHelp" data-pane="help">
+      <div id="helpNow" class="help-now"></div>
+      <div class="help-steps">
+        <div><b>① 🎲 주사위</b>두 눈의 차이만큼 이동해요. 같은 수면 멈춘 칸 전부 자원 +1!</div>
+        <div><b>② 👣 한 칸씩 이동</b>초록 칸을 한 칸씩 눌러 가요. 잘못 가면 <b>↩ 뒤로</b>!</div>
+        <div><b>③ 🧠 전략 행동</b>모은 자원으로 벽·동료·미끼·교환을 쓰고 <b>차례 끝</b>!</div>
+        <div><b>④ 🚓 경찰 추격</b>모두 차례를 마치면 경찰이 최단 길로 다가와요.</div>
+      </div>
+      <div class="rgrid">
+        <div class="rcard"><h4>🧱 벽 세우기 (🌲1 🟤1 ⚙️1)</h4><p>칸 사이 노란 점선을 막아 경찰을 빙 돌게 해요. 마우스를 올리면 바뀔 길을 미리 볼 수 있어요.</p></div>
+        <div class="rcard"><h4>📢 양 사이렌 유인 (🌾1 🐑1)</h4><p>빈칸이나 상대 칸에 놓으면 가장 가까운 경찰 1명이 양을 향해 달려가요! (차례당 1번)</p></div>
+        <div class="rcard"><h4>➕ 동료 합류 (5종류 각 2장)</h4><p>새 도망자를 빈칸에 놓아요. 도망자가 많을수록 주사위 같은 수가 나왔을 때 자원이 쏟아져요!</p></div>
+        <div class="rcard"><h4>🔄 야시장 3:1 교환 (같은 자원 3장)</h4><p>남는 자원 3장을 필요한 자원 1장으로 바꿔요. 벽·미끼 재료가 1장 모자랄 때 아주 유용해요.</p></div>
+        <div class="rcard wide"><h4>🤔 이럴 땐 왜 그럴까요?</h4><ul>
+          <li><b>왜 이 칸으로 못 가나요?</b> ① 사이에 벽이 있거나, ② 이번 이동 중 이미 밟은 칸이거나, ③ 다른 도망자가 있거나, ④ <b>마지막 도착 칸</b>에 경찰이 있거나, ⑤ 그쪽으로 가면 남은 칸을 끝까지 갈 길이 막히기 때문이에요!</li>
+          <li><b>🚨 경찰서 칸(가운데)에 갈 수 있나요?</b> 네! <b>지나가기도, 경찰이 비었을 때 멈추기도</b> 할 수 있어요. 단, 경찰서 칸은 자원이 없고, 20라운드 증원 때 경찰이 새로 나오면 그 자리에서 <b>즉시 잡히니</b> 조심하세요!</li>
+          <li><b>바로 옆 도망자를 경찰이 지나칠 때?</b> ① 양 미끼에 속아 가는 중이거나, ② 벽에 막혔거나, ③ 같은 거리에 팀이 여럿이라 <b>후공 팀</b>을 먼저 잡는 거예요.</li>
+        </ul>
+        <div class="help-keys"><span>클릭 = 한 칸 이동</span><span>이전 칸 / Backspace = ↩ 한 칸 뒤로</span><span>방향키 = 칸 이동</span><span>Esc = 취소 · 닫기</span></div>
+        </div>
+      </div>
     </div>
 
     <div class="rpane" id="rpRules" data-pane="rules">
@@ -524,8 +618,8 @@ button.primary:hover:not(:disabled){background:#ffd75a}
           <li>팀마다 도망자 2명을 1→2→3→4→4→3→2→1 순서로 빈칸에 놓아요.</li>
           <li>모두 🌲 🟤 ⚙️ 1장씩 가지고 시작해요.</li></ul></div>
         <div class="rcard"><h4>🎲 내 차례</h4><ol>
-          <li>주사위 2개를 굴려 <b>큰 수 − 작은 수</b>만큼 도망자 1명을 위·아래·옆으로 움직여요.</li>
-          <li>지나온 칸·다른 도망자·벽·경찰서는 못 지나가요. 경찰 칸은 지나가기만 돼요.</li>
+          <li>주사위 2개를 굴려 <b>큰 수 − 작은 수</b>만큼 도망자 1명을 <b>한 칸씩 직접</b> 위·아래·옆으로 움직여요. (이동 중 <b>↩ 한 칸 뒤로</b> 가능)</li>
+          <li>지나온 칸·다른 도망자·벽은 못 지나가요. 🚓 경찰 칸은 지나가기만 되고, 🚨 <b>경찰서 칸</b>은 지나가거나 비어 있을 때 멈출 수 있어요(단, 자원은 없고 <b>새 경찰이 증원되면 잡혀요</b>!).</li>
           <li>멈춘 칸의 자원 1장! <b>같은 수</b>가 나오면(또는 끝까지 갈 도망자가 없으면) 내 도망자가 있는 <b>모든 칸</b>의 자원을 1장씩 얻어요.</li>
           <li>그다음 자원으로 행동하고 "차례 끝". 매 라운드 <b>시작 팀(🚩 선)</b>이 한 칸씩 돌아가며 바뀌어 선공·후공이 모두 공평해요.</li></ol></div>
         <div class="rcard"><h4>🧱 벽 세우기</h4><ul>
@@ -624,7 +718,7 @@ const PTYPE={patrol:{i:'🚓',n:'순찰차',c:'#f6c419',l:'순찰'},swat:{i:'�
 const MAX_WALLS=16;   // 5×5 판에서 25칸이 모두 이어지려면 벽은 최대 40−24=16개
 const WALL_RES=['wood','dirt','iron'],BAIT_RES=['wheat','sheep'];
 const CENTER=12, SAVE_KEY='fugitive_save_v1';
-let S=null, TUT=null, busy=false, UI={mode:null,sel:null,tradeFrom:null,hoverEdge:null,hoverCell:null}, cpuToken=0;
+let S=null, TUT=null, busy=false, UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:false}, cpuToken=0;
 let gameToken=0, policeTimer=null, overTimer=null, hintTimer=null, fxRaf=null, toastTimer=null, toastQ=[];
 let hintFlash=null;
 const $=s=>document.querySelector(s);
@@ -671,6 +765,7 @@ function addPolice(cell,type){const p={id:S.nid++,cell,type:PTYPE[type]?type:'pa
 // ===== 세션 관리 (이전 판의 타이머·비동기 작업 무시) =====
 function stopFireworks(){if(fxRaf)cancelAnimationFrame(fxRaf);fxRaf=null;const cv=document.getElementById('fx');if(cv)cv.remove()}
 function resetSession(){
+  resetWalk();
   gameToken++;cpuToken++;busy=false;
   clearTimeout(policeTimer);clearTimeout(overTimer);clearTimeout(hintTimer);
   policeTimer=overTimer=hintTimer=null;hintFlash=null;
@@ -678,6 +773,7 @@ function resetSession(){
   clearTimeout(toastTimer);toastTimer=null;toastQ=[];
   const bt=$('#boardToast');if(bt){bt.className='';bt.textContent=''}
   const om=$('#overModal');if(om)om.classList.remove('on');
+  syncBgm();
 }
 // ===== 보드 이벤트 배너 (1.7초씩, 겹치면 차례대로) =====
 function showToast(text,cls){
@@ -696,19 +792,210 @@ function roundWarn(){
   if(left===2){const nt=nextSpawnType();showToast(`⚠️ 다음 라운드 종료 시 ${PTYPE[nt].i} ${PTYPE[nt].n} 출동!`,'t-spawn')}
 }
 
+// ===== 배경음악 · 효과음 (Web Audio API, 외부 파일 불필요) =====
+const AUDIO_KEY='fugitive_audio_v1';
+const SND=(()=>{
+  let cfg={bgm:true,sfx:true};
+  try{const v=JSON.parse(localStorage.getItem(AUDIO_KEY));if(v&&typeof v==='object'){cfg.bgm=v.bgm!==false;cfg.sfx=v.sfx!==false}}catch(e){}
+  return {ac:null,out:null,noiseBuf:null,bgm:cfg.bgm,sfx:cfg.sfx,unlocked:false,timer:null,step:0,pauseUntil:0};
+})();
+function saveAudioCfg(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({bgm:SND.bgm,sfx:SND.sfx}))}catch(e){}}
+function getAC(){
+  if(SND.ac)return SND.ac;
+  const C=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);
+  if(!C)return null;
+  try{
+    const ac=new C(),comp=ac.createDynamicsCompressor(),master=ac.createGain();
+    master.gain.value=0.78;comp.connect(master);master.connect(ac.destination);
+    SND.ac=ac;SND.out=comp;
+    const n=Math.floor(ac.sampleRate*0.35),buf=ac.createBuffer(1,n,ac.sampleRate),ch=buf.getChannelData(0);
+    for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;
+    SND.noiseBuf=buf;
+  }catch(e){return null}
+  return SND.ac;
+}
+function tone(freq,dur,type='triangle',vol=0.12,delay=0,slideTo=null){
+  const ac=getAC();if(!ac||!SND.out||!freq)return;
+  try{
+    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    const t0=ac.currentTime+delay,osc=ac.createOscillator(),g=ac.createGain();
+    osc.type=type;osc.frequency.setValueAtTime(freq,t0);
+    if(slideTo)osc.frequency.exponentialRampToValueAtTime(Math.max(25,slideTo),t0+dur);
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.linearRampToValueAtTime(vol,t0+Math.min(0.014,dur*0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    osc.connect(g);g.connect(SND.out);osc.start(t0);osc.stop(t0+dur+0.02);
+  }catch(e){}
+}
+function noiseBurst(dur,freq=1200,q=1.2,vol=0.08,delay=0,filterType='bandpass'){
+  const ac=getAC();if(!ac||!SND.out||!SND.noiseBuf)return;
+  try{
+    if(ac.state==='suspended')ac.resume().catch(()=>{});
+    const t0=ac.currentTime+delay,src=ac.createBufferSource(),flt=ac.createBiquadFilter(),g=ac.createGain();
+    src.buffer=SND.noiseBuf;flt.type=filterType;flt.frequency.setValueAtTime(freq,t0);flt.Q.value=q;
+    g.gain.setValueAtTime(0.0001,t0);g.gain.linearRampToValueAtTime(vol,t0+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    src.connect(flt);flt.connect(g);g.connect(SND.out);src.start(t0);src.stop(t0+dur+0.02);
+  }catch(e){}
+}
+// 달빛 숨바꼭질 밤 축제 32스텝 배경음악
+const BGM_MEL=[587.3,0,659.3,698.5,880,0,784,698.5,659.3,0,523.3,587.3,698.5,659.3,587.3,0,
+               587.3,0,698.5,880,932.3,0,880,784,698.5,0,659.3,587.3,659.3,0,587.3,0];
+const BGM_BAS=[146.8,0,220,0,116.5,0,174.6,0,130.8,0,196,0,146.8,0,110,0,
+               146.8,0,220,0,116.5,0,174.6,0,196,0,130.8,0,146.8,0,110,0];
+function stopBgm(){if(SND.timer){clearTimeout(SND.timer);SND.timer=null}}
+function bgmTick(){
+  SND.timer=null;
+  if(!SND.bgm||!SND.unlocked||(typeof document!=='undefined'&&document.hidden))return;
+  if(Date.now()>=SND.pauseUntil){
+    const idx=SND.step%BGM_MEL.length;
+    const m=BGM_MEL[idx],b=BGM_BAS[idx];
+    if(m)tone(m,0.2,'triangle',0.038);
+    if(b)tone(b,0.34,'sine',0.048);
+    if(idx%4===2)noiseBurst(0.045,4200,1.2,0.012,0,'highpass');
+    SND.step++;
+  }
+  const fast=(S&&S.phase!=='over'&&(S.mode==='hard'||S.police.length>=2))?220:265;
+  SND.timer=setTimeout(bgmTick,fast);
+}
+function syncBgm(){
+  if(!SND.bgm||!SND.unlocked||(typeof document!=='undefined'&&document.hidden))stopBgm();
+  else if(!SND.timer)bgmTick();
+}
+function unlockAudio(){
+  SND.unlocked=true;
+  const ac=getAC();if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});
+  syncBgm();
+}
+function syncAudioUI(){
+  const b=$('#btnBgm'),s=$('#btnSfx');
+  if(b){b.textContent=SND.bgm?'🎵 배경음':'🔇 배경음 끔';b.classList.toggle('off',!SND.bgm)}
+  if(s){s.textContent=SND.sfx?'🔊 효과음':'🔇 효과음 끔';s.classList.toggle('off',!SND.sfx)}
+}
+function toggleBgm(){SND.bgm=!SND.bgm;saveAudioCfg();unlockAudio();syncAudioUI();syncBgm();if(SND.bgm)playSfx('click')}
+function toggleSfx(){SND.sfx=!SND.sfx;saveAudioCfg();unlockAudio();syncAudioUI();if(SND.sfx)playSfx('click')}
+function playSfx(name,arg){
+  if(!SND.sfx)return;
+  switch(name){
+    case 'click':tone(660,0.055,'sine',0.1,0,820);break;
+    case 'select':tone(420,0.065,'triangle',0.13,0,560);tone(640,0.05,'sine',0.07,0.02);break;
+    case 'dice':
+      for(let i=0;i<5;i++){noiseBurst(0.03,1800,2.2,0.08,i*0.045);tone(260+i*45,0.038,'triangle',0.08,i*0.045)}
+      tone(190,0.08,'sine',0.11,0.24,140);break;
+    case 'step':{const f=340*Math.pow(1.12,Math.max(0,(arg||1)-1));tone(f,0.08,'triangle',0.14,0,f*1.28);noiseBurst(0.026,900,1.5,0.045);break}
+    case 'undo':tone(440,0.065,'sine',0.1,0,320);tone(310,0.085,'sine',0.085,0.05,240);break;
+    case 'bump':tone(160,0.1,'triangle',0.15,0,90);tone(110,0.08,'sine',0.11,0.02,75);break;
+    case 'collect':tone(587.3,0.11,'triangle',0.13);tone(880,0.18,'sine',0.14,0.07);break;
+    case 'double':[587.3,740,880,1174.7].forEach((f,k)=>tone(f,0.16,'sine',0.12,k*0.06));break;
+    case 'wall':
+      tone(145,0.14,'triangle',0.22,0,48);tone(90,0.16,'sine',0.18,0.01,40);
+      noiseBurst(0.11,950,0.9,0.15,0.02,'bandpass');
+      tone(1320,0.09,'sine',0.085,0.06);tone(1980,0.07,'sine',0.055,0.08);break;
+    case 'buy':[523.3,659.3,784,1046.5].forEach((f,k)=>tone(f,0.18,'triangle',0.13,k*0.07));break;
+    case 'bait':
+      [390,415,382,410,375].forEach((f,k)=>tone(f,0.055,'triangle',0.11,k*0.045));
+      tone(760,0.09,'sine',0.1,0.19,980);tone(980,0.11,'sine',0.09,0.28,740);break;
+    case 'trade':tone(987.8,0.085,'sine',0.11);tone(1318.5,0.2,'triangle',0.13,0.07);break;
+    case 'policeMove':
+      if(arg==='swat'){tone(130,0.08,'triangle',0.15,0,85);tone(155,0.08,'triangle',0.13,0.07,95)}
+      else if(arg==='heli'){noiseBurst(0.05,520,1.2,0.09);noiseBurst(0.05,620,1.2,0.08,0.07);tone(320,0.12,'sine',0.06,0,280)}
+      else tone(220,0.08,'triangle',0.11,0,280);
+      break;
+    case 'capture':tone(720,0.11,'triangle',0.14,0,980);tone(980,0.18,'triangle',0.14,0.11,600);break;
+    case 'spawn':tone(660,0.12,'triangle',0.13);tone(880,0.14,'triangle',0.14,0.11);tone(660,0.18,'triangle',0.12,0.24);break;
+    case 'turnEnd':tone(440,0.07,'sine',0.09);tone(554.4,0.12,'sine',0.09,0.05);break;
+    case 'win':
+      SND.pauseUntil=Date.now()+3600;
+      [523.3,659.3,784,1046.5,784,1046.5,1318.5].forEach((f,k)=>tone(f,k===6?0.42:0.15,'triangle',0.14,k*0.09));break;
+  }
+}
+
 // ===== 이동 계산 =====
+const otherRunnerAt=(c,id)=>S.runners.some(r=>r.cell===c&&r.id!==id);
+function canFinishWalk(cur,vis,left,selfId){
+  if(left===0)return !policeCount(cur);
+  for(const n of nb(cur)){
+    if(vis.has(n)||otherRunnerAt(n,selfId))continue;
+    vis.add(n);const ok=canFinishWalk(n,vis,left-1,selfId);vis.delete(n);
+    if(ok)return true;
+  }
+  return false;
+}
+function nextWalkCells(run,path,total){
+  const left=total-(path.length-1),res=new Set();
+  if(left<=0)return res;
+  const cur=path[path.length-1],vis=new Set(path);
+  for(const n of nb(cur)){
+    if(vis.has(n)||otherRunnerAt(n,run.id))continue;
+    vis.add(n);if(canFinishWalk(n,vis,left-1,run.id))res.add(n);vis.delete(n);
+  }
+  return res;
+}
+function resetWalk(){
+  if(S&&UI.walk){const r=S.runners.find(x=>x.id===UI.walk.id);if(r)r.cell=UI.walk.start}
+  UI.walk=null;
+}
+function startWalk(run){resetWalk();UI.sel=run.id;UI.walk={id:run.id,start:run.cell,path:[run.cell]}}
+function finishWalk(run,cell){
+  UI.walk=null;UI.sel=null;UI.hoverCell=null;
+  const t=S.board[cell];
+  if(t){
+    S.players[run.owner].res[t]++;
+    log(`${dname(run.owner)}: ${run.num}번 도망자 이동 → ${RES[t].i}${RES[t].n} 1장`);
+    playSfx('collect');
+  }else{
+    log(`${dname(run.owner)}: ${run.num}번 도망자가 🚨 경찰서 칸에 멈췄어요 (자원 없음 · 증원 주의!)`);
+    playSfx('step',diff());
+  }
+  S.phase='build';emit('moved');render();save();
+}
+function stepWalk(cell){
+  if(!humanTurn()||S.phase!=='move'||!UI.walk||!allowed('move'))return false;
+  const run=S.runners.find(x=>x.id===UI.walk.id);if(!run)return false;
+  const d=diff();if(!nextWalkCells(run,UI.walk.path,d).has(cell))return false;
+  UI.walk.path.push(cell);run.cell=cell;UI.hoverCell=null;hintFlash=null;
+  if(UI.walk.path.length-1>=d)finishWalk(run,cell);
+  else{playSfx('step',UI.walk.path.length-1);render()}
+  return true;
+}
+function undoWalkStep(){
+  if(!humanTurn()||S.phase!=='move'||!UI.walk||UI.walk.path.length<=1)return false;
+  const run=S.runners.find(x=>x.id===UI.walk.id);if(!run)return false;
+  UI.walk.path.pop();run.cell=UI.walk.path[UI.walk.path.length-1];UI.hoverCell=null;hintFlash=null;
+  playSfx('undo');render();return true;
+}
+function cancelWalk(){
+  if(!humanTurn()||S.phase!=='move'||!UI.walk)return false;
+  const run=S.runners.find(x=>x.id===UI.walk.id);
+  if(run)run.cell=UI.walk.start;
+  UI.walk.path=[UI.walk.start];UI.hoverCell=null;hintFlash=null;
+  playSfx('undo');render();return true;
+}
+function explainBlockedStep(run,i){
+  playSfx('bump');
+  const cur=UI.walk?UI.walk.path[UI.walk.path.length-1]:run.cell;
+  const d=diff(),left=UI.walk?d-(UI.walk.path.length-1):d;
+  if(i===cur)return flashHint(UI.walk&&UI.walk.path.length>1?'지금 서 있는 칸이에요. 초록 칸으로 가거나 [↩ 한 칸 뒤로]를 누르세요.':'초록 칸을 눌러 한 칸씩 이동하세요!');
+  if(!adj(cur).includes(i))return flashHint('바로 위·아래·옆으로 한 칸씩만 움직일 수 있어요!');
+  if(S.walls[ek(cur,i)])return flashHint('🧱 사이에 벽이 있어서 지나갈 수 없어요!');
+  if(UI.walk&&UI.walk.path.includes(i))return flashHint('이번 이동에서 이미 지나온 칸으로 되돌아갈 수 없어요! (한 칸 뒤로는 [↩ 한 칸 뒤로])');
+  if(otherRunnerAt(i,run.id))return flashHint('다른 도망자가 있는 칸은 지나갈 수 없어요!');
+  if(left===1&&policeCount(i))return flashHint('🚓 마지막 칸에는 경찰이 있어서 멈출 수 없어요! (지나가기는 2칸 이상일 때 가능)');
+  return flashHint(`그 칸으로 가면 남은 ${Math.max(0,left-1)}칸을 끝까지 움직일 길이 막혀요!`);
+}
 function moveTargets(run,d){
   const res=new Map(),vis=new Set([run.cell]),path=[];
   (function dfs(cur,left){
     if(left===0){if(!policeCount(cur)&&!res.has(cur))res.set(cur,path.slice());return}
-    for(const n of nb(cur)){if(n===CENTER||vis.has(n)||runnerAt(n))continue;
+    for(const n of nb(cur)){if(vis.has(n)||otherRunnerAt(n,run.id))continue;
       vis.add(n);path.push(n);dfs(n,left-1);path.pop();vis.delete(n)}
   })(run.cell,d);
   return res;
 }
 const diff=()=>S.dice?Math.abs(S.dice[0]-S.dice[1]):0;
 function collectAll(p,why){
-  const got=[];for(const r of myRunners(p)){const t=S.board[r.cell];S.players[p].res[t]++;got.push(RES[t].i)}
+  const got=[];
+  for(const r of myRunners(p)){const t=S.board[r.cell];if(!t)continue;S.players[p].res[t]++;got.push(RES[t].i)}
   log(`${dname(p)}: ${why} → 모든 도망자 칸의 자원 얻음 ${got.join(' ')||'(없음)'}`);
 }
 
@@ -794,11 +1081,12 @@ function policeThreatDist(walls){
 function capture(cell,p){
   const r=runnerAt(cell);if(!r)return false;
   S.runners=S.runners.filter(x=>x!==r);
-  log(`🚨 ${p?PTYPE[p.type].i+' ':''}경찰이 ${dname(r.owner)}의 ${r.num}번 도망자를 잡았다!`);
+  log(`🚨 ${p?PTYPE[p.type].i+' ':''}경찰이 ${dname(r.owner)}의 ${r.num}번 도망자를 잡았다!${cell===CENTER?' (🚨 경찰서)':''}`);
   if(S.stats)S.stats.captures++;
   const ow=S.players[r.owner];if(ow&&ow.st)ow.st.lost++;
   const name=ow?ow.name:'',num=r.num;
   showToast(pick([`🚨 ${name} ${num}번, 찾았다!`,`🚨 ${name} 팀, 태그됐어요!`]),'t-capture');
+  playSfx('capture');
   return true;
 }
 function checkElim(){
@@ -832,9 +1120,11 @@ async function runPolice(){
       if(capture(n,p)){
         stop=true;checkElim();
         if(S.phase==='over'){busy=false;render();return}   // 승부가 났으면 남은 경찰은 움직이지 않음
+      }else{
+        const bi=S.baits.findIndex(b=>b.cell===n);
+        if(bi>=0){S.baits.splice(bi,1);log(`📢 ${PTYPE[p.type].i} 경찰이 미끼에 속았다!`);showToast(pick(['📢 양 사이렌에 출동!','📢 경찰님, 빵 냄새예요!']),'t-bait');playSfx('bait');stop=true}
+        else playSfx('policeMove',p.type);
       }
-      const bi=S.baits.findIndex(b=>b.cell===n);
-      if(bi>=0){S.baits.splice(bi,1);log(`📢 ${PTYPE[p.type].i} 경찰이 미끼에 속았다!`);showToast(pick(['📢 양 사이렌에 출동!','📢 경찰님, 빵 냄새예요!']),'t-bait');stop=true}
       render();await sleep(steps>1&&s===0&&!stop?320:500);if(!live(tok))return;
       if(stop)break;
     }
@@ -869,6 +1159,7 @@ function spawnPolice(){
   const np=addPolice(cell,type);
   log(`🚔 라운드 ${S.round} 끝! ${PTYPE[type].i} ${PTYPE[type].n} 출동 (지금 경찰 ${S.police.length}명)`);
   showToast({patrol:'🚓 순찰차 출발! 길을 찾아요!',swat:'🚐 기동대 출동! 벽길 순찰!',heli:'🚁 헬기 출동! 위에서 찾아요!'}[type],'t-spawn');
+  playSfx('spawn');
   capture(cell,np);
 }
 
@@ -922,7 +1213,7 @@ function migrateState(s){
 }
 function addRunner(p,cell){S.players[p].made++;S.runners.push({id:S.nid++,owner:p,cell,num:S.players[p].made})}
 function newGame(cfg,mode){
-  resetSession();TUT=null;UI={mode:null,sel:null,tradeFrom:null,hoverEdge:null,hoverCell:null};
+  resetSession();TUT=null;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
   S=newState(cfg.map((c,i)=>mkPlayer(c.name,i,c.cpu)),randomBoard(),mode);
   const n=cfg.length,q=[];for(let i=0;i<n;i++)q.push(i);for(let i=n-1;i>=0;i--)q.push(i);
   S.setupQueue=q;S.cur=q[0];
@@ -937,30 +1228,44 @@ function setupTurn(){
 function placeSetup(cell){
   if(!S||S.phase!=='setup'||!emptyCell(cell))return;
   addRunner(S.cur,cell);log(`${dname(S.cur)}: 도망자 ${S.players[S.cur].made}번을 놓음`);
+  playSfx('select');
   S.setupQueue.shift();
   if(S.setupQueue.length){S.cur=S.setupQueue[0];save();setupTurn()}
   else{S.first=0;S.cur=0;log(`— 라운드 1 시작 (🚩 ${dname(0)} 선공) —`);startTurn()}
 }
 function startTurn(){
-  UI.mode=null;UI.sel=null;UI.tradeFrom=null;S.phase='roll';S.dice=null;S.baitUsed=false;save();render();
+  UI.mode=null;UI.sel=null;UI.walk=null;UI.tradeFrom=null;S.phase='roll';S.dice=null;S.baitUsed=false;save();render();
   if(P().cpu)cpuTurn();
 }
 function doRoll(){
   const d2=(S.forced&&S.forced.length)?S.forced.shift():[r6(),r6()];
   S.dice=d2;S.justRolled=true;const d=diff();
   log(`${dname(S.cur)}: 🎲 ${d2[0]}, ${d2[1]} → ${d?d+'칸':'같은 수!'}`);
-  if(d===0){collectAll(S.cur,'두 수가 같아서');S.phase='build';showToast(pick(TOAST_GOOD),'t-good')}
-  else if(!myRunners(S.cur).some(r=>moveTargets(r,d).size)){collectAll(S.cur,`${d}칸을 끝까지 갈 도망자가 없어서`);S.phase='build';showToast(pick(TOAST_GOOD),'t-good')}
-  else S.phase='move';
+  playSfx('dice');
+  if(d===0){collectAll(S.cur,'두 수가 같아서');S.phase='build';playSfx('double');showToast(pick(TOAST_GOOD),'t-good')}
+  else if(!myRunners(S.cur).some(r=>moveTargets(r,d).size)){collectAll(S.cur,`${d}칸을 끝까지 갈 도망자가 없어서`);S.phase='build';playSfx('double');showToast(pick(TOAST_GOOD),'t-good')}
+  else{
+    S.phase='move';
+    if(!P().cpu&&(!TUT||TUT.free)){
+      const movable=myRunners(S.cur).filter(r=>moveTargets(r,d).size>0);
+      if(movable.length===1)startWalk(movable[0]);
+    }
+  }
   emit('rolled');render();save();
 }
 async function moveRunner(run,cell){
   if(!S||S.phase!=='move')return;
   const path=moveTargets(run,diff()).get(cell);if(!path)return;
-  const tok=gameToken;busy=true;UI.sel=null;
-  for(const c of path){run.cell=c;render();await sleep(170);if(!live(tok))return}
-  const t=S.board[cell];S.players[run.owner].res[t]++;
-  log(`${dname(run.owner)}: ${run.num}번 도망자 이동 → ${RES[t].i}${RES[t].n} 1장`);
+  const tok=gameToken;busy=true;UI.sel=null;UI.walk=null;
+  for(let k=0;k<path.length;k++){run.cell=path[k];playSfx('step',k+1);render();await sleep(170);if(!live(tok))return}
+  const t=S.board[cell];
+  if(t){
+    S.players[run.owner].res[t]++;
+    log(`${dname(run.owner)}: ${run.num}번 도망자 이동 → ${RES[t].i}${RES[t].n} 1장`);
+    playSfx('collect');
+  }else{
+    log(`${dname(run.owner)}: ${run.num}번 도망자가 🚨 경찰서 칸에 멈췄어요 (자원 없음 · 증원 주의!)`);
+  }
   S.phase='build';busy=false;emit('moved');render();save();
 }
 // 경기 기록 (승리 칭호 · 요약용)
@@ -982,17 +1287,17 @@ function buildWall(k){
   const p=S.cur,r=S.players[p].res;if(S.phase!=='build'||!canWallRes(p)||!ALL_EDGES.includes(k)||S.walls[k]||!connected({...S.walls,[k]:true}))return false;
   r.wood--;r.dirt--;r.iron--;S.walls[k]=true;UI.mode=null;UI.hoverEdge=null;
   bumpStat(p,'walls');
-  log(`${dname(p)}: 🧱 벽을 세움`);emit('wall');render();save();return true;
+  log(`${dname(p)}: 🧱 벽을 세움`);playSfx('wall');emit('wall');render();save();return true;
 }
 function buyRunner(cell){
   const p=S.cur;if(S.phase!=='build'||!canBuyRes(p)||!emptyCell(cell))return false;
   TYPES.forEach(t=>S.players[p].res[t]-=2);addRunner(p,cell);UI.mode=null;bumpStat(p,'buys');
-  log(`${dname(p)}: ➕ ${S.players[p].made}번 동료가 합류했다!`);emit('bought');render();save();return true;
+  log(`${dname(p)}: ➕ ${S.players[p].made}번 동료가 합류했다!`);playSfx('buy');emit('bought');render();save();return true;
 }
 function placeBait(cell){
   const p=S.cur,r=S.players[p].res;if(S.phase!=='build'||!canBaitRes(p)||S.baitUsed||!canBaitCell(cell))return false;
   r.wheat--;r.sheep--;S.baits.push({cell,owner:p});S.baitUsed=true;UI.mode=null;bumpStat(p,'baits');
-  log(`${dname(p)}: 📢 양 사이렌 미끼를 놓음 (메에!) → 가장 가까운 경찰 1명이 미끼로 가요`);emit('bait');render();save();return true;
+  log(`${dname(p)}: 📢 양 사이렌 미끼를 놓음 (메에!) → 가장 가까운 경찰 1명이 미끼로 가요`);playSfx('bait');emit('bait');render();save();return true;
 }
 // 3:1 교환 (같은 자원 3장 → 다른 자원 1장). 검증만 하고 화면은 건드리지 않음
 function tradeRes(from,to){
@@ -1000,11 +1305,13 @@ function tradeRes(from,to){
   const r=S.players[S.cur].res;if(r[from]<3)return false;
   r[from]-=3;r[to]++;bumpStat(S.cur,'trades');
   log(`${dname(S.cur)}: 🔄 ${RES[from].i} 3장 → ${RES[to].i} 1장 교환`);
+  playSfx('trade');
   return true;
 }
 function endTurn(){
-  UI.mode=null;UI.sel=null;UI.tradeFrom=null;
+  UI.mode=null;UI.sel=null;UI.walk=null;UI.tradeFrom=null;
   const ord=roundOrder(),pos=ord.indexOf(S.cur);
+  playSfx('turnEnd');
   emit('ended');
   if(pos>=0&&pos+1<ord.length){S.cur=ord[pos+1];startTurn()}
   else{
@@ -1024,7 +1331,7 @@ function cpuPlaceCell(){
     if(s>bs){bs=s;best=c}}
   return best;
 }
-function need(p,t){return Math.max(0,2-S.players[p].res[t])}
+function need(p,t){return t?Math.max(0,2-S.players[p].res[t]):0}
 function safety(walls){const T=policeThreatDist(walls),mine=myRunners(S.cur);if(!mine.length)return 0;
   const ds=mine.map(r=>Math.min(T[r.cell],6));return Math.min(...ds)*100+ds.reduce((a,b)=>a+b,0)}
 // 다음 경찰 차례에 잡힐 수 있는 도망자 id 모음 (미끼 1:1 매칭 반영)
@@ -1070,6 +1377,7 @@ function cpuPickMove(){
     const from=r.cell;r.cell=cell;const hit=riskWith(S.baits,S.walls);r.cell=from;
     for(const id of hit){const x=S.runners.find(y=>y.id===id);if(x&&x.owner===S.cur)s-=(x===r?80:50)}
     if(baitAt(cell))s-=30;
+    if(cell===CENTER){const left=S.spawnEvery-((S.round-1)%S.spawnEvery);s-=(left<=1?90:left<=2?25:4)}
     if(s>bs){bs=s;best=[r,cell]}}
   return best;
 }
@@ -1171,46 +1479,71 @@ function humanTurn(){return S&&S.phase!=='over'&&!P().cpu&&!busy}
 function onRoll(){if(humanTurn()&&S.phase==='roll'&&allowed('roll'))doRoll()}
 function onEnd(){if(humanTurn()&&S.phase==='build'&&allowed('end'))endTurn()}
 function buildReady(a){return humanTurn()&&S.phase==='build'&&allowed(a)}
-function setMode(m){UI.mode=m;UI.tradeFrom=null;UI.hoverEdge=null;render()}
+function setMode(m){UI.mode=m;UI.tradeFrom=null;UI.hoverEdge=null;playSfx('click');render()}
+function cancelActionMode(){if(!S||!UI.mode)return;UI.mode=null;UI.tradeFrom=null;UI.hoverEdge=null;playSfx('click');render()}
 function onWallMode(){if(!buildReady('wall'))return;if(UI.mode==='wall')return setMode(null);
-  if(!canWallRes(S.cur))return flashHint('🌲나무 · 🟤흙 · ⚙️철이 1장씩 있어야 해요.');
-  if(!legalEdges().length)return flashHint('더 세울 수 있는 벽 자리가 없어요.');
+  if(!canWallRes(S.cur)){playSfx('bump');return flashHint('🌲나무 · 🟤흙 · ⚙️철이 1장씩 있어야 해요.')}
+  if(!legalEdges().length){playSfx('bump');return flashHint('더 세울 수 있는 벽 자리가 없어요.')}
   setMode('wall')}
 function onBuyMode(){if(!buildReady('buy'))return;if(UI.mode==='buy')return setMode(null);
-  if(!canBuyRes(S.cur))return flashHint('5종류 자원이 2장씩 있어야 해요.');
-  if(!canBuyNow())return flashHint('도망자를 놓을 빈칸이 없어요.');
+  if(!canBuyRes(S.cur)){playSfx('bump');return flashHint('5종류 자원이 2장씩 있어야 해요.')}
+  if(!canBuyNow()){playSfx('bump');return flashHint('도망자를 놓을 빈칸이 없어요.')}
   setMode('buy')}
 function onBaitMode(){if(!buildReady('bait'))return;if(UI.mode==='bait')return setMode(null);
-  if(S.baitUsed)return flashHint('사이렌 유인은 한 차례에 1번만 쓸 수 있어요.');
-  if(!canBaitRes(S.cur))return flashHint('🌾밀 1장과 🐑양 1장이 있어야 해요.');
-  if(!canBaitNow())return flashHint('미끼를 놓을 칸이 없어요.');
+  if(S.baitUsed){playSfx('bump');return flashHint('사이렌 유인은 한 차례에 1번만 쓸 수 있어요.')}
+  if(!canBaitRes(S.cur)){playSfx('bump');return flashHint('🌾밀 1장과 🐑양 1장이 있어야 해요.')}
+  if(!canBaitNow()){playSfx('bump');return flashHint('미끼를 놓을 칸이 없어요.')}
   setMode('bait')}
 function onTradeMode(){if(!buildReady('trade'))return;if(UI.mode==='trade')return setMode(null);
-  if(!canTradeNow())return flashHint('같은 자원이 3장 이상 있어야 교환할 수 있어요.');
-  const ok=TYPES.filter(t=>P().res[t]>=3);UI.mode='trade';UI.tradeFrom=ok.length===1?ok[0]:null;render()}
-function onTradeFrom(t){if(!buildReady('trade')||UI.mode!=='trade'||!(P().res[t]>=3))return;UI.tradeFrom=t;render()}
+  if(!canTradeNow()){playSfx('bump');return flashHint('같은 자원이 3장 이상 있어야 교환할 수 있어요.')}
+  const ok=TYPES.filter(t=>P().res[t]>=3);UI.mode='trade';UI.tradeFrom=ok.length===1?ok[0]:null;playSfx('click');render()}
+function onTradeFrom(t){if(!buildReady('trade')||UI.mode!=='trade'||!(P().res[t]>=3))return;UI.tradeFrom=t;playSfx('click');render()}
 function onTradeTo(t){if(!buildReady('trade')||UI.mode!=='trade')return;
   if(tradeRes(UI.tradeFrom,t)){UI.mode=null;UI.tradeFrom=null;emit('trade');render();save()}}
-function onTradeCancel(){UI.mode=null;UI.tradeFrom=null;render()}
+function onTradeCancel(){UI.mode=null;UI.tradeFrom=null;playSfx('click');render()}
 function onBoardClick(e){
   if(!humanTurn())return;
   const ed=e.target.closest('[data-edge]');
   if(ed){if(S.phase==='build'&&UI.mode==='wall'&&allowed('wall'))buildWall(ed.dataset.edge);return}
   const ce=e.target.closest('[data-cell]');if(!ce)return;const i=+ce.dataset.cell;
-  if(S.phase==='setup'){if(emptyCell(i))placeSetup(i);return}
+  if(S.phase==='setup'){
+    if(emptyCell(i))placeSetup(i);
+    else{playSfx('bump');flashHint(i===CENTER?'🚨 가운데 경찰서에는 처음 배치할 수 없어요!':'하얀 테두리 빈칸을 눌러 도망자를 놓으세요.')}
+    return;
+  }
   if(S.phase==='move'){
+    if(UI.walk){
+      const wRun=S.runners.find(x=>x.id===UI.walk.id);
+      if(wRun){
+        if(allowed('move')&&nextWalkCells(wRun,UI.walk.path,diff()).has(i)){stepWalk(i);return}
+        if(UI.walk.path.length>1&&i===UI.walk.path[UI.walk.path.length-2]){undoWalkStep();return}
+        const r=runnerAt(i);
+        if(r&&r.owner===S.cur&&r.id!==wRun.id){
+          const curWalk=wRun.cell;wRun.cell=UI.walk.start;
+          const can=moveTargets(r,diff()).size>0;
+          if(!can){wRun.cell=curWalk;playSfx('bump');flashHint(`이 도망자는 ${diff()}칸을 끝까지 갈 수 없어요.`);return}
+          const only=TUT&&!TUT.free&&STEPS[TUT.i].only;
+          if(only&&r.num!==only){wRun.cell=curWalk;playSfx('bump');flashHint('튜토리얼에서는 경찰 바로 옆에 있는 1번 도망자를 눌러 주세요!');return}
+          if(!allowed('select')){wRun.cell=curWalk;return}
+          UI.walk=null;startWalk(r);playSfx('select');emit('selected');render();return;
+        }
+        explainBlockedStep(wRun,i);return;
+      }
+    }
     const r=runnerAt(i);
     if(r&&r.owner===S.cur){
-      if(!moveTargets(r,diff()).size){flashHint(`이 도망자는 ${diff()}칸을 끝까지 갈 수 없어요.`);return}
+      if(!moveTargets(r,diff()).size){playSfx('bump');flashHint(`이 도망자는 ${diff()}칸을 끝까지 갈 수 없어요.`);return}
       if(!allowed('select'))return;
       const only=TUT&&!TUT.free&&STEPS[TUT.i].only;
-      if(only&&r.num!==only){flashHint('튜토리얼에서는 경찰 바로 옆에 있는 1번 도망자를 눌러 주세요!');return}
-      UI.sel=r.id;emit('selected');render();return}
-    if(UI.sel&&allowed('move')){const run=S.runners.find(x=>x.id===UI.sel);if(run&&moveTargets(run,diff()).has(i))moveRunner(run,i)}
-    return}
+      if(only&&r.num!==only){playSfx('bump');flashHint('튜토리얼에서는 경찰 바로 옆에 있는 1번 도망자를 눌러 주세요!');return}
+      startWalk(r);playSfx('select');emit('selected');render();return;
+    }
+    playSfx('bump');flashHint('먼저 점선 테두리가 있는 내 도망자를 눌러 선택하세요!');
+    return;
+  }
   if(S.phase==='build'){
-    if(UI.mode==='buy'&&allowed('buy')&&emptyCell(i))buyRunner(i);
-    else if(UI.mode==='bait'&&allowed('bait')&&canBaitCell(i))placeBait(i);
+    if(UI.mode==='buy'&&allowed('buy')){if(emptyCell(i))buyRunner(i);else{playSfx('bump');flashHint('하얀 테두리 빈칸을 눌러 새 동료를 놓으세요.')}}
+    else if(UI.mode==='bait'&&allowed('bait')){if(canBaitCell(i))placeBait(i);else{playSfx('bump');flashHint('노랗게 빛나는 빈칸이나 상대 도망자 칸을 눌러 미끼를 놓으세요.')}}
   }
 }
 function flashHint(t){hintFlash=t;clearTimeout(hintTimer);render();const g=gameToken;
@@ -1264,22 +1597,33 @@ function thinkSVG(walls=S.walls,preview=false){
   for(const v of circ.values()){const[x,y]=cen(v.cell);circles+=`<circle cx="${x}" cy="${y}" r="8.6" fill="none" stroke="${v.col}" stroke-width="1" stroke-dasharray="2 1.5"/>`}
   return `<svg id="think"${preview?' class="preview"':''} viewBox="0 0 100 100"><defs>${marks}</defs>${circles}${lines}</svg>`;
 }
-// 이동 경로 미리보기: 초록 점선 + 순서 숫자
-function pathSVG(from,path){
+// 이동 경로 표시: 지나온 칸(초록 실선) + 다음 후보 칸 호버(점선)
+function pathSVG(walked,previewCell){
   const cen=i=>{const[r,c]=rc(i);return[c*20+10,r*20+10]};
-  const pts=[from,...path].map(cen);
-  let s=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#0f141e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`
-    +`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#4ade80" stroke-width="1.9" stroke-dasharray="3 2" stroke-linecap="round" stroke-linejoin="round"/>`;
-  path.forEach((c,k)=>{const[x,y]=cen(c);
-    s+=`<circle cx="${x}" cy="${y}" r="4" fill="#4ade80" stroke="#0f141e" stroke-width="1"/><text x="${x}" y="${y+1.9}" text-anchor="middle" font-size="5.2" font-weight="900" fill="#0f141e" font-family="Noto Sans KR,sans-serif">${k+1}</text>`});
-  return `<svg viewBox="0 0 100 100">${s}</svg>`;
+  let s='';
+  if(walked.length>1){
+    const pts=walked.map(cen).map(p=>p.join(',')).join(' ');
+    s+=`<polyline points="${pts}" fill="none" stroke="#0f141e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`
+      +`<polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>`;
+    walked.slice(1).forEach((c,k)=>{const[x,y]=cen(c);
+      s+=`<circle cx="${x}" cy="${y}" r="4" fill="#4ade80" stroke="#0f141e" stroke-width="1"/><text x="${x}" y="${y+1.9}" text-anchor="middle" font-size="5.2" font-weight="900" fill="#0f141e" font-family="Noto Sans KR,sans-serif">${k+1}</text>`});
+  }
+  if(previewCell!=null){
+    const[x1,y1]=cen(walked[walked.length-1]),[x2,y2]=cen(previewCell);
+    s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fde047" stroke-width="2" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>`
+      +`<circle cx="${x2}" cy="${y2}" r="4.2" fill="none" stroke="#fde047" stroke-width="1.3" stroke-dasharray="2 1.2"/>`;
+  }
+  return s?`<svg viewBox="0 0 100 100">${s}</svg>`:'';
 }
 // 호버 상태가 지금도 유효한지 (아니면 지움)
 function wallHoverOK(){return !!(UI.hoverEdge&&humanTurn()&&S.phase==='build'&&UI.mode==='wall'&&!S.walls[UI.hoverEdge]&&legalEdges().includes(UI.hoverEdge))}
-function pathHoverPath(){
-  if(UI.hoverCell==null||!humanTurn()||S.phase!=='move'||!UI.sel)return null;
-  const sel=S.runners.find(r=>r.id===UI.sel);if(!sel)return null;
-  const path=moveTargets(sel,diff()).get(UI.hoverCell);return path?{from:sel.cell,path}:null;
+function pathLayerHTML(){
+  if(!humanTurn()||S.phase!=='move'||!UI.walk)return '';
+  const run=S.runners.find(r=>r.id===UI.walk.id);if(!run)return '';
+  const next=nextWalkCells(run,UI.walk.path,diff());
+  const prev=(UI.hoverCell!=null&&next.has(UI.hoverCell))?UI.hoverCell:null;
+  if(UI.walk.path.length<=1&&prev==null)return '';
+  return pathSVG(UI.walk.path,prev);
 }
 function baseThinkHTML(){return ($('#chkThink').checked&&S.phase!=='setup'&&S.phase!=='over')?thinkSVG():''}
 function thinkLayerHTML(){
@@ -1296,14 +1640,14 @@ function onBoardHover(e){
   if(!S)return;
   let edge=null,cell=null;
   if(humanTurn()&&S.phase==='build'&&UI.mode==='wall'){const ed=e.target.closest&&e.target.closest('[data-edge]');if(ed)edge=ed.dataset.edge}
-  if(humanTurn()&&S.phase==='move'&&UI.sel){const ce=e.target.closest&&e.target.closest('.cell.target');if(ce)cell=+ce.dataset.cell}
+  if(humanTurn()&&S.phase==='move'&&UI.walk){const ce=e.target.closest&&e.target.closest('.cell.target');if(ce)cell=+ce.dataset.cell}
   if(edge!==UI.hoverEdge){UI.hoverEdge=edge;syncHoverSlot();setHTML($('#thinkLayer'),'think',thinkLayerHTML())}
-  if(cell!==UI.hoverCell){UI.hoverCell=cell;const hp=pathHoverPath();setHTML($('#pathLayer'),'path',hp?pathSVG(hp.from,hp.path):'')}
+  if(cell!==UI.hoverCell){UI.hoverCell=cell;setHTML($('#pathLayer'),'path',pathLayerHTML())}
 }
 function onBoardLeave(){
   if(!S||(UI.hoverEdge==null&&UI.hoverCell==null))return;
   UI.hoverEdge=null;UI.hoverCell=null;syncHoverSlot();
-  setHTML($('#thinkLayer'),'think',thinkLayerHTML());setHTML($('#pathLayer'),'path','');
+  setHTML($('#thinkLayer'),'think',thinkLayerHTML());setHTML($('#pathLayer'),'path',pathLayerHTML());
 }
 const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const dieHTML=(v,roll)=>`<div class="die pips${roll?' roll':''}" aria-label="주사위 ${v}">${[0,1,2,3,4,5,6,7,8].map(k=>`<i class="${PIPS[v]&&PIPS[v].includes(k)?'on':''}"></i>`).join('')}</div>`;
@@ -1313,24 +1657,89 @@ function phaseHTML(){
   const ci={roll:0,move:1,build:2,policeReady:3,police:3}[S.phase];
   return ['① 주사위','② 이동','③ 행동','🚓 경찰'].map((t,k)=>`<span class="ph${k===ci?' cur':k<ci?' done':''}">${t}</span>`).join('<span class="arr">→</span>');
 }
+function toggleQuickHelp(){UI.quickHelp=!UI.quickHelp;playSfx('click');if(S)render()}
+function quickHelpHTML(human,legal){
+  if(!S)return '';
+  if(S.phase==='over')return '<div class="qh-h">🏆 축제가 끝났어요</div><p style="margin:2px 0 0">판 보기로 결과를 보거나, 새 게임을 시작할 수 있어요.</p>';
+  if(!human)return '<div class="qh-h">⏳ 잠시 기다려 주세요</div><p style="margin:2px 0 0">컴퓨터나 경찰이 차례를 진행하는 중이에요.</p>';
+  if(S.phase==='setup')return '<div class="qh-h">📍 준비 단계</div><ul><li>가운데 🚨 경찰서를 뺀 <b>하얀 테두리 빈칸</b>에 내 도망자를 놓으세요.</li><li>모든 팀이 2명씩 놓으면 1라운드가 시작돼요!</li></ul>';
+  if(S.phase==='roll')return '<div class="qh-h">① 🎲 주사위 굴리기</div><ul><li>노란색 <b>[🎲 주사위 굴리기]</b> 버튼을 누르세요.</li><li><b>두 눈의 차이</b>만큼 한 칸씩 이동하고, <b>같은 수</b>가 나오면 내 도망자가 있는 모든 자원 칸에서 1장씩 얻어요!</li></ul>';
+  if(S.phase==='move'){
+    const d=diff(),wRun=UI.walk&&S.runners.find(r=>r.id===UI.walk.id);
+    if(!wRun)return `<div class="qh-h">② 👆 도망자 고르기 (${d}칸 이동)</div><ul><li><b>점선 테두리</b>가 있는 내 도망자를 누르세요.</li><li>고른 뒤에는 초록 칸을 <b>한 칸씩</b> 눌러 이동해요.</li></ul>`;
+    const left=d-(UI.walk.path.length-1);
+    return `<div class="qh-h">② 👣 한 칸씩 이동 (남은 ${left}/${d}칸)</div><ul><li><b>초록 칸</b>을 한 칸씩 클릭하거나 <b>키보드 방향키</b>로 움직이세요.</li><li><b>🚔 경찰 칸</b>·<b>🚨 경찰서 칸</b>도 통과할 수 있어요! (경찰서는 멈추면 자원 없음 · 증원 주의)</li><li>길을 바꾸려면 <b>[↩ 한 칸 뒤로]</b>, 이전 칸 클릭, 또는 <b>Backspace</b>를 누르세요.</li></ul>`;
+  }
+  if(S.phase==='build'){
+    const list=[];
+    if(canWallRes(S.cur)&&legal.length>0&&allowed('wall'))list.push('<li class="qh-ok">🧱 벽 세우기 가능 — 노란 점선 칸 사이를 막아 경찰 길을 돌리세요!</li>');
+    else list.push(`<li class="qh-no">🧱 벽 세우기: ${legal.length?'🌲1 🟤1 ⚙️1 필요':'벽 최대 16개 도달'}</li>`);
+    if(canBuyNow()&&allowed('buy'))list.push('<li class="qh-ok">➕ 동료 합류 가능 — 5종류 각 2장으로 새 도망자를 놓을 수 있어요!</li>');
+    else list.push('<li class="qh-no">➕ 동료 합류: 🌲🟤⚙️🌾🐑 각 2장 필요</li>');
+    if(canBaitNow()&&allowed('bait'))list.push('<li class="qh-ok">📢 양 사이렌 유인 가능 — 가장 가까운 경찰 1명을 미끼로 유인!</li>');
+    else list.push(`<li class="qh-no">📢 양 사이렌 유인: ${S.baitUsed?'이번 차례에 이미 사용':'🌾1 🐑1 필요 (차례당 1회)'}</li>`);
+    if(canTradeNow()&&allowed('trade'))list.push('<li class="qh-ok">🔄 야시장 3:1 교환 가능 — 같은 자원 3장을 필요한 1장으로 바꾸세요!</li>');
+    else list.push('<li class="qh-no">🔄 야시장 3:1 교환: 같은 자원 3장 필요</li>');
+    list.push('<li>더 할 일이 없으면 초록색 <b>[✅ 차례 끝]</b>을 눌러 다음 차례로 넘기세요.</li>');
+    return `<div class="qh-h">③ 🧠 지금 차례 행동 안내</div><ul>${list.join('')}</ul>`;
+  }
+  return '<div class="qh-h">🚓 경찰 차례</div><p style="margin:2px 0 0">경찰이 최단 거리 화살표를 따라 추격하고 있어요.</p>';
+}
+function helpNowHTML(){
+  if(!S)return '<b>🌙 지금 상황: 메뉴 화면</b>초보자는 <b>📘 튜토리얼</b>부터, 바로 즐기려면 <b>🎮 게임 시작</b>을 눌러 보세요!';
+  const p=P(),human=!p.cpu&&!busy,legal=human?legalEdges():[];
+  if(S.phase==='over')return '<b>🏆 축제가 끝났어요!</b>승리 화면을 보거나 메뉴·새 게임으로 다시 시작할 수 있어요.';
+  if(p.cpu||S.phase==='police'||S.phase==='policeReady')return `<b>⏳ 지금은 ${S.phase==='police'||S.phase==='policeReady'?'🚓 경찰 차례':esc(p.name)+' (컴퓨터) 차례'}예요.</b>차례가 끝나면 내 차례 안내 카드에 할 수 있는 행동이 자동으로 켜져요!`;
+  if(S.phase==='setup')return `<b>📍 준비 단계: ${esc(p.name)}님 차례</b>가운데 🚨 경찰서를 뺀 하얀 테두리 빈칸에 도망자 ${p.made+1}번을 놓으세요.`;
+  if(S.phase==='roll')return `<b>① 주사위 단계: ${esc(p.name)}님 차례</b><b>[🎲 주사위 굴리기]</b>를 누르면 이동 칸 수가 정해져요.`;
+  if(S.phase==='move'){
+    const d=diff();
+    if(!UI.walk)return `<b>② 이동 단계: ${esc(p.name)}님 (${d}칸)</b>점선 테두리 도망자를 먼저 눌러 선택한 뒤 한 칸씩 이동하세요.`;
+    const left=d-(UI.walk.path.length-1);
+    return `<b>② 한 칸씩 이동 중: 남은 ${left}/${d}칸</b>초록 칸을 눌러 한 칸씩 이동하세요. 잘못 갔다면 <b>[↩ 한 칸 뒤로]</b>로 되돌릴 수 있어요!`;
+  }
+  const can=[
+    canWallRes(S.cur)&&legal.length>0&&allowed('wall')?'🧱 벽 세우기':'',
+    canBuyNow()&&allowed('buy')?'➕ 동료 합류':'',
+    canBaitNow()&&allowed('bait')?'📢 양 사이렌 유인':'',
+    canTradeNow()&&allowed('trade')?'🔄 3:1 교환':''
+  ].filter(Boolean);
+  return `<b>③ 전략 행동 단계: ${esc(p.name)}님</b>${can.length?'지금 사용 가능: <b>'+can.join(' · ')+'</b> (사용 후 [✅ 차례 끝])':'지금 쓸 자원 행동이 없어요. 초록색 <b>[✅ 차례 끝]</b>을 누르세요!'}`;
+}
 function render(){
   if(!S)return;
   if(!BOARD.cells.length||!BOARD.cells[0].isConnected)initBoardDOM();
-  const sel=UI.sel&&S.runners.find(r=>r.id===UI.sel);
-  const targets=(S.phase==='move'&&sel)?moveTargets(sel,diff()):new Map();
+  const wRun=(S.phase==='move'&&UI.walk)?S.runners.find(r=>r.id===UI.walk.id):null;
+  if(S.phase==='move'&&UI.walk&&!wRun)UI.walk=null;
+  const d=diff();
+  const stepsLeft=wRun?d-(UI.walk.path.length-1):0;
+  const stepNum=wRun?UI.walk.path.length:0;
+  const targets=wRun?nextWalkCells(wRun,UI.walk.path,d):new Map();
   const human=!P().cpu&&!busy;
   const placing=human&&(S.phase==='setup'||(S.phase==='build'&&UI.mode==='buy'));
   const baiting=human&&S.phase==='build'&&UI.mode==='bait';
   const T=policeThreatDist();
+  const spawnDanger=S.phase!=='setup'&&S.phase!=='over'&&!policeCount(CENTER)&&(S.round%S.spawnEvery===0);
+  const prevWalkCell=(wRun&&UI.walk.path.length>1)?UI.walk.path[UI.walk.path.length-2]:-1;
   for(let i=0;i<25;i++){
-    let cls='cell';if(i===CENTER)cls+=' center';if(targets.has(i))cls+=' target';if(placing&&emptyCell(i))cls+=' place';
+    let cls='cell';if(i===CENTER)cls+=' center';
+    const isNext=targets instanceof Set?targets.has(i):false;
+    if(isNext)cls+=' target step-next'+(stepsLeft===1?' step-last':'');
+    if(wRun&&UI.walk.path[0]===i)cls+=' walk-start';
+    if(i===prevWalkCell)cls+=' walk-prev';
+    if(placing&&emptyCell(i))cls+=' place';
     let tok='';const run=runnerAt(i);
     if(run){let rc2='runner p'+run.owner;
-      if(S.phase==='move'&&run.owner===S.cur&&human&&moveTargets(run,diff()).size){rc2+=' can';cls+=' can-pick'}
-      if(UI.sel===run.id)rc2+=' sel';
-      tok+=`<div class="${rc2}" style="background:${COLORS[run.owner]}">${run.num}${T[i]<=1&&S.phase!=='over'?'<span class="danger">!</span>':''}</div>`}
+      if(S.phase==='move'&&run.owner===S.cur&&human&&(!wRun||run.id===wRun.id)){
+        const curMove=wRun&&run.id===wRun.id?targets.size>0:(() => {const cw=wRun?wRun.cell:null;if(wRun)wRun.cell=UI.walk.start;const sz=moveTargets(run,d).size;if(wRun)wRun.cell=cw;return sz>0})();
+        if(curMove){rc2+=' can';cls+=' can-pick'}
+      }
+      if(UI.sel===run.id||(wRun&&wRun.id===run.id))rc2+=' sel';
+      const danger=(T[i]<=1||(i===CENTER&&spawnDanger))&&S.phase!=='over';
+      tok+=`<div class="${rc2}" style="background:${COLORS[run.owner]}">${run.num}${danger?'<span class="danger">!</span>':''}</div>`}
     const ps=policeAt(i);if(ps.length)tok+=policeHTML(ps);
     if(baitAt(i)){cls+=' has-bait';tok+='<span class="bait-mark" title="양 사이렌 미끼 — 메에!">📢</span>'}
+    if(isNext)tok+=`<span class="step-chip">${stepsLeft===1?(S.board[i]?'도착 '+RES[S.board[i]].i:'도착 🚨'):stepNum+'칸'}</span>`;
     if(baiting&&canBaitCell(i))cls+=' bait-target';
     if(BOARD.cls[i]!==cls){BOARD.cls[i]=cls;BOARD.cells[i].className=cls}
     if(BOARD.html[i]!==tok){BOARD.html[i]=tok;BOARD.toks[i].innerHTML=tok}   // 바뀐 칸만 교체 (사이렌 깜빡임 유지)
@@ -1356,8 +1765,8 @@ function render(){
   if(UI.hoverEdge&&!wallHoverOK())UI.hoverEdge=null;
   syncHoverSlot();
   setHTML($('#thinkLayer'),'think',thinkLayerHTML());
-  const hp=pathHoverPath();if(!hp)UI.hoverCell=null;
-  setHTML($('#pathLayer'),'path',hp?pathSVG(hp.from,hp.path):'');
+  if(UI.hoverCell!=null&&(!wRun||!targets.has(UI.hoverCell)))UI.hoverCell=null;
+  setHTML($('#pathLayer'),'path',pathLayerHTML());
   // 상단
   if(S.phase==='setup')$('#roundInfo').innerHTML=`${S.mode==='hard'?'<span class="hard-badge">어려움</span> ':''}준비: 도망자 놓기`;
   else{
@@ -1371,40 +1780,77 @@ function render(){
   $('#turnBand').innerHTML=S.phase==='over'?'🏆 축제 끝':copTurn?'🚓 경찰 차례':`<span class="swatch" style="background:${COLORS[S.cur]}"></span>${esc(p.name)}의 차례${p.cpu?'<span class="tag">컴퓨터</span>':''}`;
   $('#turnBand').style.setProperty('--tb',S.phase==='over'?'var(--tape)':copTurn?'var(--siren-b)':COLORS[S.cur]);
   setHTML($('#phaseBar'),'phase',phaseHTML());
+  const wc=wallCount(),full=wc>=MAX_WALLS;
+  const H=human&&S.phase!=='over',B=H&&S.phase==='build';
+  const rWall=B&&canWallRes(S.cur)&&legal.length>0&&allowed('wall');
+  const rBuy=B&&canBuyNow()&&allowed('buy');
+  const rBait=B&&canBaitNow()&&allowed('bait');
+  const rTrade=B&&canTradeNow()&&allowed('trade');
+  const anyReady=rWall||rBuy||rBait||rTrade;
   let hint='';
-  if(hintFlash)hint=`<b style="color:#c0262c">${esc(hintFlash)}</b>`;
-  else if(S.phase==='over')hint='축제가 끝났어요.';
-  else if(p.cpu&&!copTurn)hint='컴퓨터가 생각 중…';
-  else if(S.phase==='setup')hint=`하얀 테두리 빈칸을 눌러 도망자 ${p.made+1}번을 놓으세요. (가운데 경찰서 제외)`;
-  else if(S.phase==='roll')hint='주사위를 굴리세요.';
-  else if(S.phase==='move')hint=`<b>${diff()}칸</b> 움직여요. 점선 도망자를 누르고 → 초록 칸을 누르세요. (초록 칸에 마우스를 올리면 길이 보여요)`;
-  else if(S.phase==='build')hint=UI.mode==='wall'?'노란 점선(벽 자리)에 마우스를 올리면 바뀔 경찰 길이 보여요. 눌러서 세우기. (Esc = 취소)'
-    :UI.mode==='buy'?'하얀 테두리 빈칸을 눌러 새 동료를 놓으세요. (Esc = 취소)'
-    :UI.mode==='bait'?'노랗게 빛나는 칸을 눌러 📢 양 미끼를 놓으세요. 이번 경찰 차례에 가장 가까운 경찰 1명이 미끼로 가요. (Esc = 취소)'
-    :UI.mode==='trade'?'아래에서 낼 자원과 받을 자원을 고르세요. 같은 자원 3장 → 원하는 자원 1장.'
-    :'자원이 있으면 벽·동료·미끼를 쓰거나 야시장 3:1 교환을 할 수 있어요. 다 했으면 "차례 끝".';
-  else hint='모두 차례를 마쳤어요. 경찰이 움직입니다…';
+  if(hintFlash)hint=`<div class="hint-title" style="color:#c0262c">⚠️ ${esc(hintFlash)}</div><div class="hint-sub">아래 안내나 <b>❓ 지금 할 수 있는 행동 보기</b>를 확인해 보세요.</div>`;
+  else if(S.phase==='over')hint='<div class="hint-title">🏆 축제가 끝났어요!</div><div class="hint-sub">아래 메뉴에서 새 게임을 시작할 수 있어요.</div>';
+  else if(p.cpu&&!copTurn)hint='<div class="hint-title">🤖 컴퓨터가 생각 중…</div><div class="hint-sub">곧 다음 팀으로 넘어가요.</div>';
+  else if(S.phase==='setup')hint=`<div class="hint-title">📍 도망자 ${p.made+1}번 놓기</div><div class="hint-sub">하얀 테두리 빈칸을 눌러 도망자를 놓으세요. (가운데 🚨 경찰서 제외)</div>`;
+  else if(S.phase==='roll')hint='<div class="hint-title">① 🎲 주사위를 굴리세요!</div><div class="hint-sub">큰 수 − 작은 수만큼 이동하거나, 같은 수가 나오면 모든 자원 칸을 모아요.</div>';
+  else if(S.phase==='move'){
+    if(wRun)hint=`<div class="hint-title">② 👣 ${wRun.num}번 도망자 이동 (${stepNum} / ${d}칸째)</div><div class="hint-sub">${stepsLeft===1?'<b>마지막 칸!</b> 도착할 초록 칸을 누르면 자원을 얻고 이동을 마쳐요. (🚨 경찰서도 멈출 수 있음 · 자원 없음)':'<b>초록 칸</b>을 한 칸씩 눌러 가세요. 🚓 경찰·🚨 경찰서 칸 통과 ⭕ · <b>↩ 한 칸 뒤로</b> 가능!'}</div>`;
+    else hint=`<div class="hint-title">② 👆 움직일 도망자를 고르세요 (${d}칸 이동)</div><div class="hint-sub"><b>점선 테두리</b>가 있는 내 도망자를 누르면 한 칸씩 이동할 수 있어요.</div>`;
+  }else if(S.phase==='build'){
+    if(UI.mode==='wall')hint='<div class="hint-title">🧱 벽 세우기 중</div><div class="hint-sub">노란 점선에 마우스를 올리면 바뀔 경찰 길이 보여요. 눌러서 세우기!</div>';
+    else if(UI.mode==='buy')hint='<div class="hint-title">➕ 동료 합류 중</div><div class="hint-sub">하얀 테두리 빈칸을 눌러 새 동료를 놓으세요.</div>';
+    else if(UI.mode==='bait')hint='<div class="hint-title">📢 양 사이렌 유인 중</div><div class="hint-sub">노랗게 빛나는 칸에 미끼를 놓으면 가장 가까운 경찰 1명이 달려가요!</div>';
+    else if(UI.mode==='trade')hint='<div class="hint-title">🔄 야시장 3:1 교환 중</div><div class="hint-sub">아래에서 낼 자원 3장과 받을 자원 1장을 고르세요.</div>';
+    else{
+      const canNames=[rWall?'🧱벽':'',rBuy?'➕동료':'',rBait?'📢미끼':'',rTrade?'🔄교환':''].filter(Boolean);
+      hint=`<div class="hint-title">③ ${anyReady?'전략 행동을 쓰거나 차례를 마치세요':'쓸 수 있는 행동 없음 → 차례를 마치세요'}</div>`
+        +`<div class="hint-sub">${anyReady?`지금 가능: <b>${canNames.join(' · ')}</b> · 다 했으면 초록색 <b>[✅ 차례 끝]</b>!`:'모자란 자원은 다음 라운드에 모아 보세요. 초록색 <b>[✅ 차례 끝]</b>을 누르세요!'}</div>`;
+    }
+  }else hint='<div class="hint-title">🚓 경찰이 움직이고 있어요…</div><div class="hint-sub">노란·주황·하늘 화살표를 따라 추격 중이에요.</div>';
   $('#hint').innerHTML=hint;
+  const hb=$('#hintBox');
+  if(hb)hb.className='hint-card '+(hintFlash?'ph-flash':copTurn?'ph-police':'ph-'+S.phase);
+  const wb=$('#walkBar');
+  if(wb){
+    const showWalk=H&&S.phase==='move'&&wRun&&allowed('move');
+    wb.classList.toggle('on',!!showWalk);
+    if(showWalk){
+      const walked=UI.walk.path.length-1;
+      wb.innerHTML=`<span class="walk-rem">👣 남은 이동: <b>${stepsLeft}</b> / ${d}칸</span>`
+        +`<button type="button" onclick="undoWalkStep()" ${walked<=0?'disabled':''}>↩ 한 칸 뒤로</button>`
+        +`<button type="button" onclick="cancelWalk()" ${walked<=0?'disabled':''}>🔄 처음 자리로</button>`
+        +(policeCount(wRun.cell)?'<span class="qh-no" style="font-size:12px">🚓 경찰 칸 통과 중!</span>':'');
+    }else wb.innerHTML='';
+  }
+  const cm=$('#btnCancelMode');if(cm)cm.style.display=(B&&UI.mode)?'inline-block':'none';
+  const qhb=$('#btnQuickHelp'),qhp=$('#quickHelp');
+  if(qhb)qhb.classList.toggle('on',!!UI.quickHelp);
+  if(qhp){qhp.classList.toggle('on',!!UI.quickHelp);qhp.innerHTML=UI.quickHelp?quickHelpHTML(human,legal):''}
   // 주사위
-  if(S.dice){const d=diff(),roll=S.justRolled;
+  if(S.dice){const roll=S.justRolled;
     $('#dice').innerHTML=dieHTML(S.dice[0],roll)+dieHTML(S.dice[1],roll)
       +(d?`<span id="diceText" class="calc">${Math.max(...S.dice)} − ${Math.min(...S.dice)} = <b>${d}칸 이동</b></span>`
          :`<span id="diceText" class="calc same">같은 수! 모든 칸 자원 +1</span>`);
     S.justRolled=false}
   else $('#dice').innerHTML='<div class="die empty">?</div><div class="die empty">?</div><span id="diceText" class="calc wait">아직 안 굴림</span>';
-  const H=human&&S.phase!=='over',B=H&&S.phase==='build';
   $('#btnRoll').disabled=!(H&&S.phase==='roll'&&allowed('roll'));
   $('#btnEnd').disabled=!(B&&allowed('end'));
-  $('#btnWall').disabled=!(B&&canWallRes(S.cur)&&legal.length>0&&allowed('wall'));
-  $('#btnBuy').disabled=!(B&&canBuyNow()&&allowed('buy'));
-  $('#btnBait').disabled=!(B&&canBaitNow()&&allowed('bait'));
-  $('#btnTrade').disabled=!(B&&canTradeNow()&&allowed('trade'));
+  $('#btnWall').disabled=!rWall;$('#btnBuy').disabled=!rBuy;
+  $('#btnBait').disabled=!rBait;$('#btnTrade').disabled=!rTrade;
   $('#btnWall').classList.toggle('on',UI.mode==='wall');$('#btnBuy').classList.toggle('on',UI.mode==='buy');
   $('#btnBait').classList.toggle('on',UI.mode==='bait');$('#btnTrade').classList.toggle('on',UI.mode==='trade');
-  const wc=wallCount(),full=wc>=MAX_WALLS;
-  $('#subWall').textContent=full?`벽 가득 참 (${wc}/${MAX_WALLS})`:'🌲1 🟤1 ⚙️1';
-  $('#subBuy').textContent=S.board.some((_,c)=>emptyCell(c))?'5종류 각 2장':'빈칸 없음';
-  $('#subBait').textContent=S.baitUsed?'이번 차례 사용함':'🌾1 🐑1 · 경찰 1명';
+  $('#btnWall').classList.toggle('ready',rWall);$('#btnBuy').classList.toggle('ready',rBuy);
+  $('#btnBait').classList.toggle('ready',rBait);$('#btnTrade').classList.toggle('ready',rTrade);
+  $('#btnRoll').classList.toggle('cta-pulse',H&&S.phase==='roll'&&allowed('roll'));
+  $('#btnEnd').classList.toggle('cta-pulse',B&&allowed('end')&&!anyReady&&!UI.mode);
+  const missWall=WALL_RES.filter(t=>p.res[t]<1).map(t=>RES[t].i);
+  const hasBuy=TYPES.reduce((a,t)=>a+Math.min(2,p.res[t]),0);
+  const missBait=BAIT_RES.filter(t=>p.res[t]<1).map(t=>RES[t].i);
+  const tradeOk=TYPES.filter(t=>p.res[t]>=3);
+  $('#subWall').textContent=full?`벽 가득 참 (${wc}/${MAX_WALLS})`:(!missWall.length?'🌲1 🟤1 ⚙️1':'부족: '+missWall.join(' '));
+  $('#subBuy').textContent=!S.board.some((_,c)=>emptyCell(c))?'빈칸 없음':(hasBuy>=10?'5종류 각 2장':`도장 ${hasBuy}/10장 모음`);
+  $('#subBait').textContent=S.baitUsed?'이번 차례 사용함':(!missBait.length?'🌾1 🐑1 · 경찰 1명':'부족: '+missBait.join(' '));
+  $('#subTrade').textContent=tradeOk.length?`교환 가능: ${tradeOk.map(t=>RES[t].i+p.res[t]).join(' ')}`:'같은 자원 3장 필요';
   // 3:1 교환 패널
   const tp=$('#tradePanel');let th='';
   if(B&&UI.mode==='trade'&&allowed('trade')){
@@ -1423,22 +1869,24 @@ function render(){
   const lg=`<div class="lg-group"><span class="lg-t">말 · 기호</span><span class="chip">🚓 순찰(1칸)</span><span class="chip">🚐 기동2(2칸)</span><span class="chip">🚁 헬기(벽 무시)</span><span class="chip">📢 양 미끼</span><span class="chip"><span class="dg">!</span> 태그 위험</span><span class="chip wallc">🧱 벽 ${wc}/${MAX_WALLS}</span></div>`
     +`<div class="lg-group"><span class="lg-t">경찰 생각 보기</span><span class="chip"><span class="ring"></span> 노리는 목표</span><span class="chip"><span class="ln" style="--lc:${PTYPE.patrol.c}"></span> 순찰 다음 칸</span><span class="chip"><span class="ln" style="--lc:${PTYPE.swat.c}"></span> 기동대</span><span class="chip"><span class="ln dash" style="--lc:${PTYPE.heli.c}"></span> 헬기</span></div>`;
   if(BOARD.legend!==lg){BOARD.legend=lg;$('#legend').innerHTML=lg}
+  const hn=$('#helpNow');if(hn&&$('#rulesModal')&&$('#rulesModal').classList.contains('on'))hn.innerHTML=helpNowHTML();
   renderTut();
 }
 
 // ===== 화면 전환 =====
 function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='setup')renderSetup();
   if(id==='menu'){let has=false;try{has=!!localStorage.getItem(SAVE_KEY)}catch(e){}$('#btnResume').style.display=has?'block':'none'}}
-function toMenu(){resetSession();TUT=null;S=null;UI={mode:null,sel:null,tradeFrom:null,hoverEdge:null,hoverCell:null};showScreen('menu')}
-// 규칙 · 스토리 · AI 원리 모달 (3탭)
+function toMenu(){resetSession();TUT=null;S=null;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};showScreen('menu')}
+// 규칙 · 스토리 · AI 원리 · 빠른 도움말 모달 (4탭)
 function setRuleTab(tab){
-  if(!['rules','story','ai'].includes(tab))tab='rules';
+  if(!['help','rules','story','ai'].includes(tab))tab='rules';
   document.querySelectorAll('#rulesModal .rtabs button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('sel',on);b.setAttribute('aria-selected',on?'true':'false')});
   document.querySelectorAll('#rulesModal .rpane').forEach(p=>p.classList.toggle('on',p.dataset.pane===tab));
+  if(tab==='help'){const hn=$('#helpNow');if(hn)hn.innerHTML=helpNowHTML()}
   const box=$('#rulesModal .box');if(box)box.scrollTop=0;
 }
-function openRules(tab='rules'){setRuleTab(tab);$('#rulesModal').classList.add('on')}
-function closeRules(){$('#rulesModal').classList.remove('on')}
+function openRules(tab='rules'){playSfx('click');setRuleTab(tab);$('#rulesModal').classList.add('on')}
+function closeRules(){playSfx('click');$('#rulesModal').classList.remove('on')}
 function buildRuleExtras(){
   const tg=$('#teamGrid');
   if(tg)tg.innerHTML=CNAME.map((n,i)=>`<div class="team-card" style="--pc:${COLORS[i]}"><span class="dot"></span><div><b>${i+1}P ${n} 팀</b><span>${CTRAIT[i]}</span></div></div>`).join('');
@@ -1476,13 +1924,13 @@ function showOver(){
   const st=S.stats||newGStats();
   $('#overStats').innerHTML=[[S.round+'R','생존 라운드'],[st.walls+'개','세운 벽'],[st.baits+'번','미끼 유인'],[S.police.map(p=>PTYPE[p.type].i).join(''),'출동 경찰']]
     .map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
-  $('#overModal').classList.add('on');fireworks();
+  $('#overModal').classList.add('on');playSfx('win');fireworks();
 }
 function resumeGame(){
   resetSession();
   let s=null;try{s=migrateState(JSON.parse(localStorage.getItem(SAVE_KEY)))}catch(e){s=null}
   if(!s){try{localStorage.removeItem(SAVE_KEY)}catch(e){}showScreen('menu');return}
-  TUT=null;S=s;S.justRolled=false;UI={mode:null,sel:null,tradeFrom:null,hoverEdge:null,hoverCell:null};
+  TUT=null;S=s;S.justRolled=false;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
   initBoardDOM();showScreen('game');
   if(S.phase==='setup')setupTurn();
   else if(S.phase==='policeReady'||S.phase==='police'){S.phase='policeReady';render();runPolice()}
@@ -1517,7 +1965,7 @@ const STEPS=[
  {t:`<b>③ 내 도망자</b> — 빨간 동그라미가 내 팀(불콩) 도망자예요. 원래는 1→2→3→4→4→3→2→1 순서로 하나씩 놓는데, 튜토리얼이라 미리 놓아 뒀어요.<br>앗! <b>1번</b>이 경찰 바로 옆이에요 (<b style="color:#dc2626">!</b> 표시). 다음 경찰 차례에 잡혀요!`,glow:['.runner.p0'],btn:'다음'},
  {t:`<b>④ 주사위 굴리기</b> — 주사위 2개를 굴려서 <b>큰 수 − 작은 수</b>만큼 움직여요.<br>오른쪽의 <b>🎲 주사위 굴리기</b>를 눌러 보세요.`,glow:['#btnRoll'],allow:['roll'],on:'rolled'},
  {t:`<b>5 − 2 = 3칸!</b> 도망자 1개를 3칸 움직일 수 있어요.<br>위험한 <b>1번 도망자</b>를 눌러 보세요.`,glow:['.runner.can'],allow:['select'],only:1,on:'selected'},
- {t:`<b>⑤ 초록 칸</b> = 정확히 3칸 가서 멈출 수 있는 곳이에요.<br>규칙: 지나온 칸으로 되돌아가기 ❌, 다른 도망자 칸 ❌, 가운데 칸 ❌, 경찰 칸은 지나가기만 ⭕.<br>경찰에게서 <b>먼</b> 초록 칸을 눌러 보세요.`,allow:['select','move'],only:1,on:'moved'},
+ {t:`<b>⑤ 한 칸씩 직접 이동 (3칸)</b> — 초록으로 빛나는 칸을 <b>한 칸씩 3번</b> 눌러 움직여 보세요! (실수하면 <b>↩ 한 칸 뒤로</b>)<br>규칙: 지나온 칸·다른 도망자 ❌, 🚓 경찰 칸·🚨 경찰서 칸 지나가기 ⭕ (경찰서는 멈추면 자원 없음 · 증원 주의!). 경찰에게서 <b>먼 곳</b>으로 가 보세요.`,allow:['select','move'],only:1,on:'moved'},
  {t:`<b>잘했어요!</b> 멈춘 칸의 자원을 1장 얻었어요. 오른쪽 플레이어 표에서 확인해 보세요.<br>(처음에는 누구나 🌲나무 🟤흙 ⚙️철을 1장씩 가지고 시작해요)`,glow:['#pl0'],btn:'다음'},
  {t:`<b>⑥ 벽 세우기 🧱</b> — 🌲+🟤+⚙️ 1장씩 내면 칸과 칸 사이에 벽을 세워요. 벽은 <b>경찰도 도망자도</b> 못 지나가요.<br><b>벽 세우기</b>를 누르고 → 판 위의 노란 점선(벽 자리) 하나를 누르세요. 경찰과 내 도망자 사이를 막으면 좋아요!<br><small>※ 어떤 칸도 완전히 갇히게 만들 수는 없어서, 그런 자리는 안 나와요.</small>`,glow:['#btnWall'],allow:['wall'],on:'wall'},
  {t:`벽이 생겼어요! 경찰은 이제 벽을 <b>돌아서</b> 가야 해요. 화살표가 바뀌었는지 보세요.<br>할 일을 다 했으니 <b>차례 끝</b>을 눌러요.`,glow:['#btnEnd'],allow:['end'],on:'ended'},
@@ -1536,7 +1984,7 @@ function startTutorial(){
   addRunner(0,7);addRunner(0,24);addRunner(1,0);addRunner(1,19);
   S.cur=0;S.phase='roll';S.forced=[[5,2],[3,3],[4,4]];
   S.log=['📘 튜토리얼 시작'];
-  TUT={i:0};busy=false;UI={mode:null,sel:null,tradeFrom:null,hoverEdge:null,hoverCell:null};
+  TUT={i:0};busy=false;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
   initBoardDOM();showScreen('game');tutEnter();
 }
 function tutEnter(){const st=STEPS[TUT.i];if(st.enter)st.enter();if(st.free){TUT.free=true;S.tutorial=false}render()}
@@ -1584,14 +2032,36 @@ function fireworks(){
 $('#board').addEventListener('click',onBoardClick);
 $('#board').addEventListener('pointermove',onBoardHover);
 $('#board').addEventListener('pointerleave',onBoardLeave);
-// Esc: 규칙 창 닫기 → 아니면 진행 중인 행동 모드 취소
+// Esc: 규칙 창 닫기 → 행동 모드 취소 → 한 칸 뒤로 · Backspace: 뒤로 · 방향키: 한 칸 이동
 document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape')return;
   const rm=$('#rulesModal');
-  if(rm&&rm.classList.contains('on')){closeRules();e.preventDefault();return}
-  if(S&&['wall','buy','bait','trade'].includes(UI.mode)){UI.mode=null;UI.tradeFrom=null;UI.hoverEdge=null;render();e.preventDefault()}
+  if(e.key==='Escape'){
+    if(rm&&rm.classList.contains('on')){closeRules();e.preventDefault();return}
+    if(S&&['wall','buy','bait','trade'].includes(UI.mode)){cancelActionMode();e.preventDefault();return}
+    if(humanTurn()&&S.phase==='move'&&UI.walk&&UI.walk.path.length>1){undoWalkStep();e.preventDefault()}
+    return;
+  }
+  const tag=e.target&&e.target.tagName;
+  if(tag==='INPUT'||tag==='TEXTAREA'||(rm&&rm.classList.contains('on')))return;
+  if(e.key==='Backspace'&&humanTurn()&&S.phase==='move'&&UI.walk&&UI.walk.path.length>1){
+    undoWalkStep();e.preventDefault();return;
+  }
+  const DIR={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  if(DIR[e.key]&&humanTurn()&&S.phase==='move'&&UI.walk&&allowed('move')){
+    const wRun=S.runners.find(r=>r.id===UI.walk.id);if(!wRun)return;
+    e.preventDefault();
+    const cur=UI.walk.path[UI.walk.path.length-1],[r,c]=rc(cur),[dr,dc]=DIR[e.key],nr=r+dr,nc=c+dc;
+    if(nr<0||nr>4||nc<0||nc>4){playSfx('bump');flashHint('보드 밖으로는 나갈 수 없어요!');return}
+    const nxt=nr*5+nc;
+    if(UI.walk.path.length>1&&nxt===UI.walk.path[UI.walk.path.length-2]){undoWalkStep();return}
+    if(nextWalkCells(wRun,UI.walk.path,diff()).has(nxt))stepWalk(nxt);
+    else explainBlockedStep(wRun,nxt);
+  }
 });
-buildRuleExtras();setRuleTab('rules');
+document.addEventListener('pointerdown',unlockAudio,{once:true,passive:true});
+document.addEventListener('keydown',unlockAudio,{once:true});
+document.addEventListener('visibilitychange',syncBgm);
+buildRuleExtras();setRuleTab('rules');syncAudioUI();
 showScreen('menu');
 </script>
 </body>
