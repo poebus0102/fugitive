@@ -490,6 +490,49 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 #board.sz-6 .police .plab{font-size:8.5px;bottom:-7px;padding:0 3px;border-left-width:4px}
 #board.sz-6 .police.multi small,#board.sz-6 .police small{font-size:9.5px;padding:0 4px;right:-4px;top:-5px}
 @media (prefers-reduced-motion:reduce){.runner .danger,.sl-r,.sl-b,.heli-body,.heli-rotor{animation:none}}
+
+/* 13. 카탄형 정육각형 보드 (R=2 19칸 · R=3 37칸) */
+#board{background:radial-gradient(circle at 50% 45%,#232c42 0%,#141a26 78%);aspect-ratio:1}
+.cell{position:absolute;padding:0;transform:translate(-50%,-50%);pointer-events:none}
+.cell .blk{position:absolute;inset:2.8%;border-radius:0;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);pointer-events:auto;box-shadow:none !important;outline:none !important;animation:none !important}
+.cell.target .blk,.cell.place .blk,.cell.bait-target .blk,.cell.can-pick .blk,.cell.walk-prev .blk{cursor:pointer}
+.hex-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.hex-ring polygon{fill:none;stroke:#3a2a1e;stroke-width:2.8;vector-effect:non-scaling-stroke;transition:stroke .15s,fill .15s}
+.cell.center .hex-ring polygon{stroke:var(--tape);stroke-width:3.8;animation:hexStation 1.6s steps(2,end) infinite}
+@keyframes hexStation{0%{stroke:#ff4757;filter:drop-shadow(0 0 4px rgba(255,71,87,.7))}50%{stroke:#38bdf8;filter:drop-shadow(0 0 4px rgba(56,189,248,.7))}}
+.cell.place .hex-ring polygon{stroke:#f5f1e6;stroke-width:3.5;fill:rgba(255,255,255,.22)}
+.cell.target.step-next .hex-ring polygon{stroke:var(--go);stroke-width:4.8;fill:rgba(74,222,128,.34);animation:stepGlow .85s ease-in-out infinite alternate}
+.cell.target.step-last .hex-ring polygon{stroke:#facc15;stroke-width:5;fill:rgba(74,222,128,.45)}
+.cell.walk-prev .hex-ring polygon{stroke:#f59e0b;stroke-width:4;fill:rgba(245,158,11,.22)}
+.cell.walk-start .hex-ring polygon{stroke:rgba(255,255,255,.92);stroke-width:3.2;stroke-dasharray:5 3}
+.cell.bait-target .hex-ring polygon{stroke:var(--tape);stroke-width:4;fill:rgba(246,196,25,.28)}
+.cell.has-bait .hex-ring polygon{stroke:var(--tape);stroke-width:3.6;stroke-dasharray:5 3}
+.cell.target:hover .hex-ring polygon,.cell.place:hover .hex-ring polygon,.cell.bait-target:hover .hex-ring polygon,.cell.can-pick:hover .hex-ring polygon{filter:brightness(1.14)}
+.cell > .res{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:2;pointer-events:none;background:rgba(248,238,214,.94);color:#2c1e14;border:1.5px solid #6b4e33;border-radius:999px;padding:0 6px;font-size:clamp(9px,2vw,11.5px);font-weight:800;line-height:1.45;white-space:nowrap;box-shadow:0 1.5px 3px rgba(28,18,10,.38)}
+.cell.center > .res{background:#1d3a72;color:#fff9e6;border:1.5px solid var(--tape)}
+.cell > .tok{position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);z-index:3;display:flex;align-items:center;justify-content:center;gap:2px;margin:0 !important;pointer-events:none}
+.cell > .spawn-badge{right:4%;top:12%;z-index:4}
+.cell > .step-chip{right:auto;left:50%;bottom:8%;top:auto;transform:translateX(-50%);z-index:4}
+.cell > .bait-mark{right:8%;bottom:16%;z-index:4}
+.edge{transform-origin:center center}
+.edge.wall{border-radius:4px}
+.edge.slot::after{content:"";position:absolute;inset:-6px -2px}
+#board.hex-2 .runner{width:clamp(34px,9vw,52px);height:clamp(37px,9.8vw,56px);border:none}
+#board.hex-2 .police{width:clamp(40px,10.5vw,60px);height:clamp(34px,9vw,51px);padding:0}
+#board.hex-2 .police.multi{width:clamp(46px,11.8vw,68px);height:clamp(34px,9vw,51px);padding:0}
+#board.hex-3 .cell > .res{top:12%;font-size:clamp(8px,1.55vw,10px);padding:0 4px;border-width:1.2px}
+#board.hex-3 .runner{width:clamp(24px,6.4vw,38px);height:clamp(26px,7vw,41px);border:none}
+#board.hex-3 .runner .danger{width:15px;height:15px;font-size:10.5px;top:-7px;right:-2px}
+#board.hex-3 .police{width:clamp(28px,7.6vw,44px);height:clamp(24px,6.4vw,37px);padding:0}
+#board.hex-3 .police.multi{width:clamp(32px,8.6vw,50px);height:clamp(24px,6.4vw,37px);padding:0}
+#board.hex-3 .police .plab{font-size:8px;bottom:-6px;padding:0 3px;border-left-width:3px}
+#board.hex-3 .police.multi small,#board.hex-3 .police small{font-size:9px;padding:0 3.5px;right:-4px;top:-4px}
+#board.hex-3 .step-chip{font-size:clamp(8px,1.65vw,9.5px);padding:0 4px;bottom:7%}
+#board.hex-3 .bait-mark{font-size:clamp(10px,2.4vw,15px);padding:1px 3px;right:10%;bottom:15%}
+@media (max-width:520px){#board.hex-3 .cell > .res .rn{display:none}}
+.bfs-demo.hex-demo{display:block;width:210px;height:196px;border:none;background:transparent;overflow:visible}
+.bfs-demo.hex-demo svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){.cell.center .hex-ring polygon{animation:none}}
 </style>
 </head>
 <body>
@@ -544,7 +587,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
       <rect y="188" width="900" height="12" fill="#0f141e"/>
       <path d="M0 194 H900" stroke="#f7c52b" stroke-width="2" stroke-dasharray="18 14" opacity=".55"/>
     </svg>
-    <span class="kicker">🌙 5×5 최단거리 AI 보드게임</span>
+    <span class="kicker">🌙 카탄형 육각 최단거리 AI 보드게임</span>
     <h1 class="display">도망<span class="run">자</span></h1>
     <p class="sub">달빛 마을 숨바꼭질 축제, 최단 길은 누구 편?</p>
     <div class="story-box"><span class="st-t">📜 축제 이야기</span><p>달빛 마을에는 해마다 밤새 이어지는 숨바꼭질 축제가 열려요. 도망자 팀은 숲과 밀밭을 누비며 축제 도장을 모으고, 길찾기 AI 경찰대는 “찾았다!” 하고 태그하러 달려와요. 벽을 세우고 양 미끼도 놓으며, 마지막 종이 울릴 때까지 신나는 숨바꼭질을 펼쳐 봐요!</p></div>
@@ -662,10 +705,10 @@ button.primary:hover:not(:disabled){background:#ffd75a}
         <div class="rcard"><h4>🔄 야시장 3:1 교환 (같은 자원 3장)</h4><p>남는 자원 3장을 필요한 자원 1장으로 바꿔요. 벽·미끼 재료가 1장 모자랄 때 아주 유용해요.</p></div>
         <div class="rcard wide"><h4>🤔 이럴 땐 왜 그럴까요?</h4><ul>
           <li><b>왜 이 칸으로 못 가나요?</b> ① 사이에 벽이 있거나, ② 이번 이동 중 이미 밟은 칸이거나, ③ 다른 도망자가 있거나, ④ <b>마지막 도착 칸</b>에 경찰이 있거나, ⑤ 그쪽으로 가면 남은 칸을 끝까지 갈 길이 막히기 때문이에요!</li>
-          <li><b>🚨 경찰서 칸에 갈 수 있나요?</b> 네! 5×5는 가운데 1칸, <b>6×6(5~6명)은 가운데 2×2 네 칸</b>이 경찰서 구역이에요. 비어 있을 때 지나가거나 멈출 수 있지만 자원은 없고, 증원 라운드(5×5: 20R, 6×6: 15R)에 경찰이 새로 나오면 그 위 도망자는 <b>즉시 잡혀요</b>!</li>
+          <li><b>🚨 경찰서 칸에 갈 수 있나요?</b> 네! 2~3명은 <b>19칸 정육각(R=2)</b>, 4~6명은 <b>37칸 정육각(R=3)</b>의 정중앙 1칸이 경찰서예요. 비어 있을 때 지나가거나 멈출 수 있지만 자원은 없고, 증원 라운드(19칸: 20R, 37칸: 15R)에 경찰이 새로 나오면 그 위 도망자는 <b>즉시 잡혀요</b>!</li>
           <li><b>바로 옆 도망자를 경찰이 지나칠 때?</b> ① 양 미끼에 속아 가는 중이거나, ② 벽에 막혔거나, ③ 같은 거리에 팀이 여럿이라 <b>후공 팀</b>을 먼저 잡는 거예요.</li>
         </ul>
-        <div class="help-keys"><span>클릭 = 한 칸 이동</span><span>이전 칸 / Backspace = ↩ 한 칸 뒤로</span><span>방향키 = 칸 이동</span><span>Esc = 취소 · 닫기</span></div>
+        <div class="help-keys"><span>클릭 = 한 칸 이동</span><span>이전 칸 / Backspace = ↩ 한 칸 뒤로</span><span>Q·E·A·D·Z·C = 6방향 이동</span><span>Esc = 취소 · 닫기</span></div>
         </div>
       </div>
     </div>
@@ -674,17 +717,17 @@ button.primary:hover:not(:disabled){background:#ffd75a}
       <div class="rsum">목표: <b>마지막까지 도망자가 남은 팀</b>이 이겨요. 경찰이 다가오는 길을 읽고 피하세요!</div>
       <div class="rgrid">
         <div class="rcard"><h4>🗺️ 준비</h4><ul>
-          <li>맵은 2~4명 <b>5×5</b>(경찰서 1칸), 5~6명 <b>6×6 확장</b>(가운데 2×2 경찰서)이에요. 경찰 🚓 1명이 경찰서에서 시작해요.</li>
+          <li>맵은 카탄 모양 정육각 타일! 2~3명 <b>19칸(R=2)</b>, 4~6명 <b>37칸(R=3)</b>이며 정중앙 1칸이 경찰서예요. 경찰 🚓 1명이 가운데에서 시작해요.</li>
           <li>나머지 칸마다 축제 도장(자원): 🌲나무 🟤흙 ⚙️철 🌾밀 🐑양</li>
           <li>팀마다 도망자 2명을 1→…→끝→…→1 순서로 빈칸에 놓아요.</li>
           <li>모두 🌲 🟤 ⚙️ 1장씩 가지고 시작해요.</li></ul></div>
         <div class="rcard"><h4>🎲 내 차례</h4><ol>
-          <li>주사위 2개를 굴려 <b>큰 수 − 작은 수</b>만큼 도망자 1명을 <b>한 칸씩 직접</b> 위·아래·옆으로 움직여요. (이동 중 <b>↩ 한 칸 뒤로</b> 가능)</li>
-          <li>지나온 칸·다른 도망자·벽은 못 지나가요. 🚓 경찰 칸은 지나가기만 되고, 🚨 <b>경찰서 구역</b>은 지나가거나 비어 있을 때 멈출 수 있어요(단, 자원은 없고 <b>새 경찰이 증원되면 잡혀요</b>!).</li>
+          <li>주사위 2개를 굴려 <b>큰 수 − 작은 수</b>만큼 도망자 1명을 <b>한 칸씩 직접</b> 이웃한 6방향 육각 칸으로 움직여요. (이동 중 <b>↩ 한 칸 뒤로</b> 가능)</li>
+          <li>지나온 칸·다른 도망자·벽은 못 지나가요. 🚓 경찰 칸은 지나가기만 되고, 🚨 <b>경찰서 칸</b>은 지나가거나 비어 있을 때 멈출 수 있어요(단, 자원은 없고 <b>새 경찰이 증원되면 잡혀요</b>!).</li>
           <li>멈춘 칸의 자원 1장! <b>같은 수</b>가 나오면(또는 끝까지 갈 도망자가 없으면) 내 도망자가 있는 <b>모든 칸</b>의 자원을 1장씩 얻어요.</li>
           <li>그다음 자원으로 행동하고 "차례 끝". 매 라운드 <b>시작 팀(🚩 선)</b>이 한 칸씩 돌아가며 바뀌어 선공·후공이 모두 공평해요.</li></ol></div>
         <div class="rcard"><h4>🧱 벽 세우기</h4><ul>
-          <li>🌲+🟤+⚙️ 1장씩 → 칸 사이에 벽 1개 (최대 5×5: 16개, 6×6: 25개).</li>
+          <li>🌲+🟤+⚙️ 1장씩 → 육각 칸 사이 변에 벽 1개 (최대 19칸: 24개, 37칸: 54개).</li>
           <li>도망자도 경찰도 못 지나가요. 단, 어떤 칸도 완전히 갇히게 만들 수는 없어요.</li></ul></div>
         <div class="rcard"><h4>➕ 동료 합류</h4><ul>
           <li>5종류 자원을 2장씩(모두 10장) 내면 도망자 1명이 빈칸에 합류해요.</li>
@@ -703,7 +746,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
           <li>🚁 <b>헬기</b>(어려움): <b>벽을 무시</b>하고 날아서 1칸. 벽으로는 못 막아요!</li>
           <li>경찰끼리는 다른 도망자를 나눠 쫓으며 겹치지 않으려 해요.</li>
           <li><b>바로 옆 도망자를 지나칠 때?</b> ① 📢 미끼에 배정됐거나, ② 사이에 🧱 벽이 있거나(헬기 제외), ③ 같은 거리에 도망자가 둘 이상이라 <b>차례가 더 뒤인(후) 팀</b>을 먼저 잡는 경우예요!</li>
-          <li>증원: <b>5×5는 20라운드마다, 6×6은 15라운드마다</b> 1명씩 (보통 🚓 순찰차, 어려움 🚐 기동대 → 🚁 헬기 교대) 출동해요.</li></ul></div>
+          <li>증원: <b>19칸(2~3명)은 20라운드마다, 37칸(4~6명)은 15라운드마다</b> 1명씩 (보통 🚓 순찰차, 어려움 🚐 기동대 → 🚁 헬기 교대) 출동해요.</li></ul></div>
         <div class="rcard wide"><h4>🏆 승리</h4><p>도망자가 모두 잡히면 탈락. 마지막까지 도망자가 남은 팀이 이겨요.</p>
           <p class="ai-tip">💡 "경찰 생각 보기"를 켜면 경찰이 노리는 도망자(점선 동그라미)와 다음 칸(화살표 · 🚓노랑 🚐주황 🚁하늘 점선)이 보여요. <b>!</b> = 다음 경찰 차례에 태그될 수 있어요.</p></div>
       </div>
@@ -711,7 +754,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 
     <div class="rpane" id="rpStory" data-pane="story">
       <div class="story-quote">달빛 마을에는 해마다 밤새 이어지는 숨바꼭질 축제가 열려요. 도망자 팀은 숲과 밀밭을 누비며 축제 도장을 모으고, 길찾기 AI 경찰대는 “찾았다!” 하고 태그하러 달려와요. 벽을 세우고 양 미끼도 놓으며, 마지막 종이 울릴 때까지 신나는 숨바꼭질을 펼쳐 봐요!</div>
-      <div class="rsec">🎭 축제에 나온 6팀 <small style="font-weight:500;color:var(--muted)">(5~6명 6×6 확장 시 감귤·벚꽃 합류)</small></div>
+      <div class="rsec">🎭 축제에 나온 6팀 <small style="font-weight:500;color:var(--muted)">(5~6명 대전 시 감귤·벚꽃 합류)</small></div>
       <div class="team-grid" id="teamGrid"></div>
       <div class="rsec">🎪 축제 행동 4가지</div>
       <div class="rgrid">
@@ -733,12 +776,12 @@ button.primary:hover:not(:disabled){background:#ffd75a}
       <div class="ai-card"><div class="ai-n">1</div><div>
         <h4>너비 우선 탐색 (BFS · 최단 경로 찾기)</h4>
         <p>출발점에서 가까운 칸부터 “1칸 거리, 2칸 거리” 표를 붙이듯 살펴 도망자까지 가장 적은 칸으로 가는 길을 찾아요. (🚁 헬기는 벽을 무시하고 계산!)</p>
-        <div class="bfs-wrap"><div class="bfs-demo" id="bfsDemo" aria-label="경찰 칸 0에서 벽을 돌아 퍼지는 거리 표"></div>
+        <div class="bfs-wrap"><div class="bfs-demo hex-demo" id="bfsDemo" aria-label="경찰 칸 0에서 육각 벽을 돌아 퍼지는 거리 표"></div>
           <p class="bfs-cap">가운데 <b>0</b>이 경찰 칸이에요. <b style="color:#d6283a">빨간 선</b>은 벽! 벽 너머 칸은 빙 돌아가야 해서 숫자가 커져요. 숫자가 작은 쪽으로 한 칸씩 가면 그게 최단 길이에요.</p></div>
       </div></div>
       <div class="ai-card"><div class="ai-n">2</div><div>
-        <h4>그래프 연결성 검사 (고립 방지 · (N−1)² 공식)</h4>
-        <p>마을 칸은 길로 이어진 점들의 모임이에요. 벽을 놓은 뒤에도 모든 칸에 길이 이어지는지 확인해 고립을 막아요. N×N 판에서 모든 칸을 이으려면 최소 N²−1개의 길이 필요해서, 막을 수 있는 벽의 최댓값은 전체 길 2N(N−1)에서 뺀 <b>(N−1)²개</b>예요! (5×5 → 16개, 6×6 → 25개)</p>
+        <h4>그래프 연결성 검사 (고립 방지 · 중심 육각수 &amp; 6R² 공식)</h4>
+        <p>반지름 R인 정육각 판의 칸 수는 중심 육각수 V = 3R²+3R+1 (19칸, 37칸), 이웃한 길(변)은 E = 9R²+3R개(42개, 90개)예요. 모든 칸을 이어 주려면 최소 V−1개의 길이 필요해서, 고립 없이 세울 수 있는 최대 벽 수는 E−(V−1) = <b>6R²개</b>예요! (R=2 → 24개, R=3 → 54개)</p>
       </div></div>
       <div class="ai-card"><div class="ai-n">3</div><div>
         <h4>1:1 미끼 매칭 &amp; 포위 전략 (탐욕적 매칭 · 협력 AI)</h4>
@@ -778,14 +821,36 @@ const COLORS_LT=['#f28882','#7bb0f2','#6fd199','#be96eb','#f7a66d','#f497bf'];
 const CNAME=['불콩','파도','잎새','포도','감귤','벚꽃'];
 const CTRAIT=['씩씩한 선두','화살표 길잡이','든든한 벽 장인','야시장 단골','골목 질주왕','달빛 술래잡기'];
 const PTYPE={patrol:{i:'🚓',n:'순찰차',c:'#f6c419',l:'순찰'},swat:{i:'🚐',n:'기동대',c:'#ff6b35',l:'기동2'},heli:{i:'🚁',n:'헬기',c:'#38bdf8',l:'헬기'}};
-const N=()=>S&&S.size?S.size:5;
-const CELLS=(n=N())=>n*n;
-const maxWalls=(n=N())=>(n-1)*(n-1);           // 5×5→16, 6×6→25 (그래프 신장 트리 공식)
-const stations=(n=N())=>n===6?[14,15,20,21]:[12];
-const isStation=(c,n=N())=>stations(n).includes(c);
-const spawnBadgeCell=(n=N())=>n===6?15:12;
+const HEX_DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+const HEX_CACHE={};
+function hexLayout(rad=RAD()){
+  rad=rad===3?3:2;
+  if(HEX_CACHE[rad])return HEX_CACHE[rad];
+  const coords=[],idxMap=new Map();
+  for(let r=-rad;r<=rad;r++)for(let q=-rad;q<=rad;q++)if(Math.abs(q+r)<=rad){
+    idxMap.set(q+','+r,coords.length);coords.push([q,r]);
+  }
+  const V=coords.length,center=idxMap.get('0,0');
+  const adjList=coords.map(([q,r])=>HEX_DIRS.map(([dq,dr])=>idxMap.get((q+dq)+','+(r+dr))).filter(x=>x!==undefined));
+  const edges=[];
+  for(let i=0;i<V;i++)for(const j of adjList[i])if(j>i)edges.push(i+'-'+j);
+  const S3=Math.sqrt(3),span=Math.max((2*rad+1)*S3,3*rad+2),unit=95/span,hexW=S3*unit,hexH=2*unit;
+  const pos=coords.map(([q,r])=>[50+S3*(q+r/2)*unit,50+1.5*r*unit]);
+  const edgeGeo=new Map();
+  for(const k of edges){
+    const[a,b]=k.split('-').map(Number),[xa,ya]=pos[a],[xb,yb]=pos[b];
+    edgeGeo.set(k,{mx:(xa+xb)/2,my:(ya+yb)/2,rot:Math.atan2(yb-ya,xb-xa)*180/Math.PI+90,len:unit*0.92});
+  }
+  return (HEX_CACHE[rad]={rad,V,center,coords,idxMap,adj:adjList,edges,unit,hexW,hexH,pos,edgeGeo});
+}
+const RAD=()=>S&&S.rad===3?3:2;
+const CELLS=(rad=RAD())=>hexLayout(rad).V;
+const maxWalls=(rad=RAD())=>6*rad*rad;            // R=2→24, R=3→54 (E−(V−1) = 6R²)
+const stations=(rad=RAD())=>[hexLayout(rad).center];
+const isStation=(c,rad=RAD())=>c===hexLayout(rad).center;
+const spawnBadgeCell=(rad=RAD())=>hexLayout(rad).center;
 const WALL_RES=['wood','dirt','iron'],BAIT_RES=['wheat','sheep'];
-const SAVE_KEY='fugitive_save_v1';
+const SAVE_KEY='fugitive_save_v2';
 let S=null, TUT=null, busy=false, UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:false}, cpuToken=0;
 let gameToken=0, policeTimer=null, overTimer=null, hintTimer=null, fxRaf=null, toastTimer=null, toastQ=[];
 let hintFlash=null;
@@ -794,24 +859,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const fastF=()=>($('#chkFast')&&$('#chkFast').checked&&!TUT)?0.15:1;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms*fastF()));
 const live=tok=>tok===gameToken&&!!S&&S.phase!=='over';
-const rc=(i,n=N())=>[Math.floor(i/n),i%n];
 const ek=(a,b)=>a<b?a+'-'+b:b+'-'+a;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const r6=()=>1+Math.floor(Math.random()*6);
-function adj(i,n=N()){const[r,c]=rc(i,n),o=[];if(r>0)o.push(i-n);if(r<n-1)o.push(i+n);if(c>0)o.push(i-1);if(c<n-1)o.push(i+1);return o}
-function nb(i,walls,n=N()){walls=walls||S.walls;return adj(i,n).filter(j=>!walls[ek(i,j)])}
-function bfsBy(srcs,next,n=N()){const d=Array(n*n).fill(Infinity),q=[];for(const s of srcs){if(d[s]!==0){d[s]=0;q.push(s)}}
+function adj(i,rad=RAD()){return hexLayout(rad).adj[i]||[]}
+function nb(i,walls,rad=RAD()){walls=walls||S.walls;return adj(i,rad).filter(j=>!walls[ek(i,j)])}
+function bfsBy(srcs,next,rad=RAD()){const d=Array(CELLS(rad)).fill(Infinity),q=[];for(const s of srcs){if(d[s]!==0){d[s]=0;q.push(s)}}
   while(q.length){const x=q.shift();for(const y of next(x))if(d[y]===Infinity){d[y]=d[x]+1;q.push(y)}}return d}
-function bfs(srcs,walls,n=N()){return bfsBy(srcs,x=>nb(x,walls,n),n)}
-function bfsAir(srcs,n=N()){return bfsBy(srcs,x=>adj(x,n),n)}            // 헬기: 벽 무시
-const EDGES_CACHE={};
-function allEdges(n=N()){
-  if(EDGES_CACHE[n])return EDGES_CACHE[n];
-  const e=[];for(let i=0;i<n*n;i++){const[r,c]=rc(i,n);if(c<n-1)e.push(ek(i,i+1));if(r<n-1)e.push(ek(i,i+n))}
-  return (EDGES_CACHE[n]=e);
-}
-function connected(walls,n=N()){return bfs([0],walls,n).every(x=>x<Infinity)}
-function legalEdges(){const n=N();return allEdges(n).filter(k=>!S.walls[k]&&connected({...S.walls,[k]:true},n))}
+function bfs(srcs,walls,rad=RAD()){return bfsBy(srcs,x=>nb(x,walls,rad),rad)}
+function bfsAir(srcs,rad=RAD()){return bfsBy(srcs,x=>adj(x,rad),rad)}          // 헬기: 벽 무시
+function allEdges(rad=RAD()){return hexLayout(rad).edges}
+function connected(walls,rad=RAD()){return bfs([0],walls,rad).every(x=>x<Infinity)}
+function legalEdges(){const rad=RAD();return allEdges(rad).filter(k=>!S.walls[k]&&connected({...S.walls,[k]:true},rad))}
 const runnerAt=c=>S.runners.find(r=>r.cell===c);
 const policeAt=c=>S.police.filter(p=>p.cell===c);
 const policeCount=c=>policeAt(c).length;
@@ -1049,7 +1108,7 @@ function explainBlockedStep(run,i){
   const cur=UI.walk?UI.walk.path[UI.walk.path.length-1]:run.cell;
   const d=diff(),left=UI.walk?d-(UI.walk.path.length-1):d;
   if(i===cur)return flashHint(UI.walk&&UI.walk.path.length>1?'지금 서 있는 칸이에요. 초록 칸으로 가거나 [↩ 한 칸 뒤로]를 누르세요.':'초록 칸을 눌러 한 칸씩 이동하세요!');
-  if(!adj(cur).includes(i))return flashHint('바로 위·아래·옆으로 한 칸씩만 움직일 수 있어요!');
+  if(!adj(cur).includes(i))return flashHint('바로 이웃한 6방향 육각 칸으로 한 칸씩만 움직일 수 있어요!');
   if(S.walls[ek(cur,i)])return flashHint('🧱 사이에 벽이 있어서 지나갈 수 없어요!');
   if(UI.walk&&UI.walk.path.includes(i))return flashHint('이번 이동에서 이미 지나온 칸으로 되돌아갈 수 없어요! (한 칸 뒤로는 [↩ 한 칸 뒤로])');
   if(otherRunnerAt(i,run.id))return flashHint('다른 도망자가 있는 칸은 지나갈 수 없어요!');
@@ -1245,27 +1304,28 @@ function spawnPolice(){
 const newPStats=()=>({walls:0,buys:0,baits:0,trades:0,lost:0});
 const newGStats=()=>({walls:0,buys:0,baits:0,trades:0,captures:0});
 function mkPlayer(name,idx,cpu){return{name,color:idx,cpu,alive:true,made:0,res:{wood:1,dirt:1,iron:1,wheat:0,sheep:0},st:newPStats()}}
-function randomBoard(n=5){
-  const tot=n*n,st=stations(n),needTiles=tot-st.length;
+function randomBoard(rad=2){
+  const H=hexLayout(rad),tot=H.V,needTiles=tot-1;
   const order=TYPES.slice().sort(()=>Math.random()-.5);
   const bag=[];TYPES.forEach(t=>{const cnt=Math.floor(needTiles/5)+(order.indexOf(t)<needTiles%5?1:0);for(let k=0;k<cnt;k++)bag.push(t)});
   for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
-  const b=[];let k=0;for(let i=0;i<tot;i++)b.push(st.includes(i)?null:bag[k++]);return b;
+  const b=[];let k=0;for(let i=0;i<tot;i++)b.push(i===H.center?null:bag[k++]);return b;
 }
-function newState(players,board,mode='normal',size){
+function newState(players,board,mode='normal',rad){
   mode=mode==='hard'?'hard':'normal';
-  size=(size===6||(board&&board.length===36)||players.length>=5)?6:5;
-  return{size,players,board,mode,spawnEvery:size===6?15:20,spawnCount:0,
-    police:[{id:1,cell:pick(stations(size)),type:'patrol'}],baits:[],baitUsed:false,
+  rad=(rad===3||(board&&board.length===37)||players.length>=4)?3:2;
+  const H=hexLayout(rad);
+  return{rad,players,board,mode,spawnEvery:rad===3?15:20,spawnCount:0,
+    police:[{id:1,cell:H.center,type:'patrol'}],baits:[],baitUsed:false,
     runners:[],walls:{},round:1,first:0,cur:0,phase:'setup',dice:null,log:[],nid:2,setupQueue:[],forced:[],winners:null,
     stats:newGStats()};
 }
 // 예전 저장 파일 → 새 구조로 (망가졌으면 null)
 function migrateState(s){
   const PH=['setup','roll','move','build','policeReady','police'];
-  if(!s||typeof s!=='object'||!Array.isArray(s.players)||s.players.length<2||s.players.length>6||!Array.isArray(s.board)||(s.board.length!==25&&s.board.length!==36))return null;
-  const n=s.board.length===36?6:5,tot=n*n;
-  s.size=n;
+  if(!s||typeof s!=='object'||!Array.isArray(s.players)||s.players.length<2||s.players.length>6||!Array.isArray(s.board)||(s.board.length!==19&&s.board.length!==37))return null;
+  const rad=s.board.length===37?3:2,tot=CELLS(rad);
+  s.rad=rad;
   if(!Array.isArray(s.runners)||!Array.isArray(s.police)||!PH.includes(s.phase))return null;
   if(!Number.isInteger(s.cur)||!s.players[s.cur])return null;
   if(!s.players.every(p=>p&&typeof p==='object'))return null;
@@ -1276,12 +1336,15 @@ function migrateState(s){
   if(!s.police.length)return null;
   s.police.forEach(p=>{if(!PTYPE[p.type])p.type='patrol';if(p.id==null)p.id=s.nid++});
   if(s.mode!=='hard')s.mode='normal';
-  s.spawnEvery=n===6?15:20;
+  s.spawnEvery=rad===3?15:20;
   if(!Number.isInteger(s.spawnCount))s.spawnCount=s.mode==='hard'?s.police.filter(p=>p.type!=='patrol').length:Math.max(0,s.police.length-1);
   if(!Array.isArray(s.baits))s.baits=[];
   s.baits=s.baits.filter(b=>b&&Number.isInteger(b.cell));
   s.baitUsed=!!s.baitUsed;
   if(!s.walls||typeof s.walls!=='object')s.walls={};
+  const validEdges=new Set(allEdges(rad)),w={};
+  Object.keys(s.walls).forEach(k=>{if(s.walls[k]&&validEdges.has(k))w[k]=true});
+  s.walls=w;
   if(!Array.isArray(s.log))s.log=[];
   if(!Array.isArray(s.setupQueue))s.setupQueue=[];
   if(!Array.isArray(s.forced))s.forced=[];
@@ -1297,11 +1360,11 @@ function migrateState(s){
 function addRunner(p,cell){S.players[p].made++;S.runners.push({id:S.nid++,owner:p,cell,num:S.players[p].made})}
 function newGame(cfg,mode){
   resetSession();TUT=null;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
-  const sz=cfg.length>=5?6:5;
-  S=newState(cfg.map((c,i)=>mkPlayer(c.name,i,c.cpu)),randomBoard(sz),mode,sz);
+  const rad=cfg.length>=4?3:2,H=hexLayout(rad);
+  S=newState(cfg.map((c,i)=>mkPlayer(c.name,i,c.cpu)),randomBoard(rad),mode,rad);
   const n=cfg.length,q=[];for(let i=0;i<n;i++)q.push(i);for(let i=n-1;i>=0;i--)q.push(i);
   S.setupQueue=q;S.cur=q[0];
-  log(`게임 시작! (${sz}×${sz} · ${S.mode==='hard'?'어려움 · 특수 경찰':'보통'}) 1→…→끝→…→1 순서로 도망자를 놓으세요.`);
+  log(`게임 시작! (카탄 정육각 ${H.V}칸 · ${S.mode==='hard'?'어려움 · 특수 경찰':'보통'}) 1→…→끝→…→1 순서로 도망자를 놓으세요.`);
   initBoardDOM();showScreen('game');render();save();setupTurn();
 }
 function setupTurn(){
@@ -1407,7 +1470,7 @@ function endTurn(){
 
 // ===== 컴퓨터 =====
 function cpuPlaceCell(){
-  const T=policeThreatDist(),tot=CELLS(),cap=N()+1;let best=null,bs=-1e9;
+  const T=policeThreatDist(),tot=CELLS(),cap=RAD()*2+1;let best=null,bs=-1e9;
   for(let c=0;c<tot;c++){if(!emptyCell(c))continue;
     let s=Math.min(T[c],cap)*3+Math.random()*2;
     for(const a of adj(c))if(runnerAt(a))s-=1.5;
@@ -1416,7 +1479,7 @@ function cpuPlaceCell(){
   return best;
 }
 function need(p,t){return t?Math.max(0,2-S.players[p].res[t]):0}
-function safety(walls){const T=policeThreatDist(walls),mine=myRunners(S.cur),cap=N()+1;if(!mine.length)return 0;
+function safety(walls){const T=policeThreatDist(walls),mine=myRunners(S.cur),cap=RAD()*2+1;if(!mine.length)return 0;
   const ds=mine.map(r=>Math.min(T[r.cell],cap));return Math.min(...ds)*100+ds.reduce((a,b)=>a+b,0)}
 // 다음 경찰 차례에 잡힐 수 있는 도망자 id 모음 (미끼 1:1 매칭 반영)
 function riskWith(baits,walls){
@@ -1444,7 +1507,7 @@ function splitHits(hit){let mine=0,opp=0;for(const id of hit){const r=S.runners.
 function wallScore(walls){return -splitHits(riskWith(S.baits,walls)).mine*1000+safety(walls)}
 // 어려움: 경찰을 상대 쪽으로 돌리는 벽 평가
 function aggroScore(walls){
-  const T=policeThreatDist(walls),cap=N()+1;let mine=Infinity,mineSum=0,opp=Infinity;
+  const T=policeThreatDist(walls),cap=RAD()*2+1;let mine=Infinity,mineSum=0,opp=Infinity;
   for(const r of S.runners){const v=Math.min(T[r.cell],cap);if(r.owner===S.cur){mine=Math.min(mine,v);mineSum+=v}else opp=Math.min(opp,v)}
   if(mine===Infinity)return 0;
   let tgtMe=0,tgtOpp=0;const bm=assignBaits(S.baits,walls);
@@ -1454,7 +1517,7 @@ function aggroScore(walls){
   return -h.mine*1000+h.opp*90+mine*100+mineSum*4-(opp===Infinity?0:opp)*30-tgtMe*60+tgtOpp*20;
 }
 function cpuPickMove(){
-  const T=policeThreatDist(),d=diff(),cap=N()+1;let best=null,bs=-1e9;
+  const T=policeThreatDist(),d=diff(),cap=RAD()*2+1;let best=null,bs=-1e9;
   for(const r of myRunners(S.cur))for(const [cell] of moveTargets(r,d)){
     const a=Math.min(T[r.cell],cap),b=Math.min(T[cell],cap);
     let s=(a<=2?3:1)*(b-a)*10+b*2+need(S.cur,S.board[cell])*3+Math.random()*2;
@@ -1484,7 +1547,7 @@ function cpuTradeFor(want){
 function cpuBestBait(now){
   const mineD=bfs(myRunners(S.cur).map(r=>r.cell));
   const oppD=bfs(S.runners.filter(r=>r.owner!==S.cur).map(r=>r.cell));
-  const tot=CELLS(),cap=N()+1;let best=null,bs=-1e9;
+  const tot=CELLS(),cap=RAD()*2+1;let best=null,bs=-1e9;
   for(let c=0;c<tot;c++){if(!canBaitCell(c))continue;
     const h=splitHits(riskWith([...S.baits,{cell:c,owner:S.cur}],S.walls));
     if(h.mine>=now)continue;
@@ -1636,10 +1699,10 @@ function flashHint(t){hintFlash=t;clearTimeout(hintTimer);render();const g=gameT
 // ===== 화면 그리기 =====
 const BOARD={cells:[],toks:[],html:[],cls:[],edges:null,think:null,path:null,trade:null,legend:null,phase:null,spawn:null,spawnEl:null};
 function initBoardDOM(){
-  const board=$('#board'),n=N(),tot=n*n,step=100/n,sbc=spawnBadgeCell(n);let h='';
-  board.className='sz-'+n;
-  for(let i=0;i<tot;i++){const[r,c]=rc(i,n);const t=S.board[i];
-    h+=`<div class="cell${isStation(i,n)?' center':''}" data-cell="${i}" style="left:${(c*step).toFixed(4)}%;top:${(r*step).toFixed(4)}%;width:${step.toFixed(4)}%;height:${step.toFixed(4)}%"><div class="blk ${t?'t-'+t:''}"><span class="res">${t?RES[t].i+' '+RES[t].n:'🚨 경찰서'}</span>${i===sbc?'<span class="spawn-badge"></span>':''}<div class="tok"></div></div></div>`}
+  const board=$('#board'),rad=RAD(),H=hexLayout(rad),tot=H.V,sbc=spawnBadgeCell(rad);let h='';
+  board.className='hex-'+rad;
+  for(let i=0;i<tot;i++){const[x,y]=H.pos[i],t=S.board[i],st=isStation(i,rad);
+    h+=`<div class="cell${st?' center':''}" data-cell="${i}" style="left:${x.toFixed(3)}%;top:${y.toFixed(3)}%;width:${H.hexW.toFixed(3)}%;height:${H.hexH.toFixed(3)}%"><div class="blk ${t?'t-'+t:''}"></div><svg class="hex-ring" viewBox="0 0 86.6 100" aria-hidden="true"><polygon points="43.3,2.8 84.2,26.4 84.2,73.6 43.3,97.2 2.4,73.6 2.4,26.4"/></svg><span class="res">${t?RES[t].i+'<span class="rn"> '+RES[t].n+'</span>':'🚨<span class="rn"> 경찰서</span>'}</span>${i===sbc?'<span class="spawn-badge"></span>':''}<div class="tok"></div></div>`}
   h+='<div id="edgesLayer"></div><div id="pathLayer"></div><div id="thinkLayer"></div>';
   board.innerHTML=h;
   BOARD.cells=[...board.querySelectorAll('.cell')];
@@ -1732,7 +1795,7 @@ function policeHTML(ps){
 }
 // walls: 미리보기용 가상 벽, preview: 호버 미리보기 표시
 function thinkSVG(walls=S.walls,preview=false){
-  const n=N(),step=100/n,half=step/2,cen=i=>{const[r,c]=rc(i,n);return[c*step+half,r*step+half]};
+  const rad=RAD(),H=hexLayout(rad),cen=i=>H.pos[i];
   const marks=Object.keys(PTYPE).map(k=>`<marker id="ah-${k}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="${PTYPE[k].c}"/></marker>`).join('');
   const arrows=new Set(),circ=new Map();let lines='';
   const arrow=(a,b,type,dash,op)=>{const key=a+'>'+b+type+dash;if(arrows.has(key))return;arrows.add(key);
@@ -1754,14 +1817,14 @@ function thinkSVG(walls=S.walls,preview=false){
       }
     }
   }
-  let circles='';const rad=n===6?7.2:8.6;
-  for(const v of circ.values()){const[x,y]=cen(v.cell);circles+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="none" stroke="${v.col}" stroke-width="1" stroke-dasharray="2 1.5"/>`}
+  let circles='';const cr=rad===3?5.8:8.2;
+  for(const v of circ.values()){const[x,y]=cen(v.cell);circles+=`<circle cx="${x}" cy="${y}" r="${cr}" fill="none" stroke="${v.col}" stroke-width="1" stroke-dasharray="2 1.5"/>`}
   return `<svg id="think"${preview?' class="preview"':''} viewBox="0 0 100 100"><defs>${marks}</defs>${circles}${lines}</svg>`;
 }
 // 이동 경로 표시: 지나온 칸(초록 실선) + 다음 후보 칸 호버(점선)
 function pathSVG(walked,previewCell){
-  const n=N(),step=100/n,half=step/2,cen=i=>{const[r,c]=rc(i,n);return[c*step+half,r*step+half]};
-  const cr=n===6?3.4:4,fs=n===6?4.4:5.2,pr=n===6?3.6:4.2;let s='';
+  const rad=RAD(),H=hexLayout(rad),cen=i=>H.pos[i];
+  const cr=rad===3?2.8:3.8,fs=rad===3?3.8:5,pr=rad===3?3:4;let s='';
   if(walked.length>1){
     const pts=walked.map(cen).map(p=>p.join(',')).join(' ');
     s+=`<polyline points="${pts}" fill="none" stroke="#0f141e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`
@@ -1829,7 +1892,7 @@ function quickHelpHTML(human,legal){
     const d=diff(),wRun=UI.walk&&S.runners.find(r=>r.id===UI.walk.id);
     if(!wRun)return `<div class="qh-h">② 👆 도망자 고르기 (${d}칸 이동)</div><ul><li><b>점선 테두리</b>가 있는 내 도망자를 누르세요.</li><li>고른 뒤에는 초록 칸을 <b>한 칸씩</b> 눌러 이동해요.</li></ul>`;
     const left=d-(UI.walk.path.length-1);
-    return `<div class="qh-h">② 👣 한 칸씩 이동 (남은 ${left}/${d}칸)</div><ul><li><b>초록 칸</b>을 한 칸씩 클릭하거나 <b>키보드 방향키</b>로 움직이세요.</li><li><b>🚔 경찰 칸</b>·<b>🚨 경찰서 칸</b>도 통과할 수 있어요! (경찰서는 멈추면 자원 없음 · 증원 주의)</li><li>길을 바꾸려면 <b>[↩ 한 칸 뒤로]</b>, 이전 칸 클릭, 또는 <b>Backspace</b>를 누르세요.</li></ul>`;
+    return `<div class="qh-h">② 👣 한 칸씩 이동 (남은 ${left}/${d}칸)</div><ul><li><b>초록 칸</b>을 한 칸씩 클릭하거나 <b>Q·E·A·D·Z·C</b>로 움직이세요.</li><li><b>🚔 경찰 칸</b>·<b>🚨 경찰서 칸</b>도 통과할 수 있어요! (경찰서는 멈추면 자원 없음 · 증원 주의)</li><li>길을 바꾸려면 <b>[↩ 한 칸 뒤로]</b>, 이전 칸 클릭, 또는 <b>Backspace</b>를 누르세요.</li></ul>`;
   }
   if(S.phase==='build'){
     const list=[];
@@ -1869,7 +1932,7 @@ function helpNowHTML(){
 }
 function render(){
   if(!S)return;
-  const n=N(),tot=n*n,step=100/n;
+  const rad=RAD(),HL=hexLayout(rad),tot=HL.V;
   if(BOARD.cells.length!==tot||!BOARD.cells[0].isConnected)initBoardDOM();
   const wRun=(S.phase==='move'&&UI.walk)?S.runners.find(r=>r.id===UI.walk.id):null;
   if(S.phase==='move'&&UI.walk&&!wRun)UI.walk=null;
@@ -1884,7 +1947,7 @@ function render(){
   const spawnRound=S.phase!=='setup'&&S.phase!=='over'&&(S.round%S.spawnEvery===0);
   const prevWalkCell=(wRun&&UI.walk.path.length>1)?UI.walk.path[UI.walk.path.length-2]:-1;
   for(let i=0;i<tot;i++){
-    let cls='cell';if(isStation(i,n))cls+=' center';
+    let cls='cell';if(isStation(i,rad))cls+=' center';
     const isNext=targets instanceof Set?targets.has(i):false;
     if(isNext)cls+=' target step-next'+(stepsLeft===1?' step-last':'');
     if(wRun&&UI.walk.path[0]===i)cls+=' walk-start';
@@ -1897,7 +1960,7 @@ function render(){
         if(curMove){rc2+=' can';cls+=' can-pick'}
       }
       if(UI.sel===run.id||(wRun&&wRun.id===run.id))rc2+=' sel';
-      const danger=(T[i]<=1||(isStation(i,n)&&!policeCount(i)&&spawnRound))&&S.phase!=='over';
+      const danger=(T[i]<=1||(isStation(i,rad)&&!policeCount(i)&&spawnRound))&&S.phase!=='over';
       tok+=runnerHTML(run,rc2,danger)}
     const ps=policeAt(i);if(ps.length)tok+=policeHTML(ps);
     if(baitAt(i)){cls+=' has-bait';tok+='<span class="bait-mark" title="양 사이렌 미끼 — 메에!">📢</span>'}
@@ -1913,14 +1976,13 @@ function render(){
   // 벽
   const legal=(human&&S.phase!=='over')?legalEdges():[];
   const slots=(human&&S.phase==='build'&&UI.mode==='wall')?new Set(legal):new Set();
-  let eh='';const thW=step*0.15,thS=step*0.275,pad=step*0.1,span=step*0.8;
-  for(const k of allEdges(n)){
+  let eh='';const thW=rad===3?1.55:2.1,thS=rad===3?3.2:4.2;
+  for(const k of allEdges(rad)){
     if(!S.walls[k]&&!slots.has(k))continue;
-    const[a,b]=k.split('-').map(Number);const[r,c]=rc(a,n);let st;
+    const g=HL.edgeGeo.get(k);if(!g)continue;
     const th=S.walls[k]?thW:thS;
-    if(b===a+1)st=`left:${((c+1)*step-th/2).toFixed(4)}%;top:${(r*step+pad).toFixed(4)}%;width:${th.toFixed(4)}%;height:${span.toFixed(4)}%`;
-    else st=`left:${(c*step+pad).toFixed(4)}%;top:${((r+1)*step-th/2).toFixed(4)}%;width:${span.toFixed(4)}%;height:${th.toFixed(4)}%`;
-    eh+=`<div class="edge ${S.walls[k]?(b===a+1?'wall wall-v':'wall'):'slot'}" ${S.walls[k]?'':`data-edge="${k}"`} style="${st}"></div>`;
+    const st=`left:${g.mx.toFixed(3)}%;top:${g.my.toFixed(3)}%;width:${g.len.toFixed(3)}%;height:${th.toFixed(3)}%;transform:translate(-50%,-50%) rotate(${g.rot.toFixed(2)}deg)`;
+    eh+=`<div class="edge ${S.walls[k]?'wall':'slot'}" ${S.walls[k]?'':`data-edge="${k}"`} style="${st}"></div>`;
   }
   setHTML($('#edgesLayer'),'edges',eh);
   // 호버 미리보기 상태 정리 + 경찰 생각 / 이동 경로 레이어
@@ -1930,7 +1992,7 @@ function render(){
   if(UI.hoverCell!=null&&(!wRun||!targets.has(UI.hoverCell)))UI.hoverCell=null;
   setHTML($('#pathLayer'),'path',pathLayerHTML());
   // 상단
-  const szTag=n===6?'<span class="size-badge">6×6</span>':'';
+  const szTag=`<span class="size-badge">${tot}칸 육각</span>`;
   const hardTag=S.mode==='hard'?'<span class="hard-badge">어려움</span> ':'';
   if(S.phase==='setup')$('#roundInfo').innerHTML=`${szTag}${hardTag}준비: 도망자 놓기`;
   else{
@@ -1944,7 +2006,7 @@ function render(){
   $('#turnBand').innerHTML=S.phase==='over'?'🏆 축제 끝':copTurn?'🚓 경찰 차례':`<span class="swatch" style="background:${COLORS[S.cur]}"></span>${esc(p.name)}의 차례${p.cpu?'<span class="tag">컴퓨터</span>':''}`;
   $('#turnBand').style.setProperty('--tb',S.phase==='over'?'var(--tape)':copTurn?'var(--siren-b)':COLORS[S.cur]);
   setHTML($('#phaseBar'),'phase',phaseHTML());
-  const wc=wallCount(),mw=maxWalls(n),full=wc>=mw;
+  const wc=wallCount(),mw=maxWalls(rad),full=wc>=mw;
   const H=human&&S.phase!=='over',B=H&&S.phase==='build';
   const rWall=B&&canWallRes(S.cur)&&legal.length>0&&allowed('wall');
   const rBuy=B&&canBuyNow()&&allowed('buy');
@@ -2055,16 +2117,23 @@ function closeRules(){playSfx('click');$('#rulesModal').classList.remove('on')}
 function buildRuleExtras(){
   const tg=$('#teamGrid');
   if(tg)tg.innerHTML=CNAME.map((n,i)=>`<div class="team-card" style="--pc:${COLORS[i]}"><span class="dot"></span><div><b>${i+1}P ${n} 팀</b><span>${CTRAIT[i]}</span></div></div>`).join('');
-  // BFS 데모: 경찰 칸(가운데)에서 벽을 돌아 퍼지는 거리 (항상 5×5 예시)
+  // BFS 데모: 19칸(R=2) 정중앙 경찰 칸(0)에서 육각 벽을 돌아 퍼지는 거리
   const demo=$('#bfsDemo');if(!demo)return;
-  const DW={'7-12':true,'12-13':true,'6-7':true,'13-18':true,'16-17':true};
-  const d=bfs([12],DW,5);let h='';
-  for(let i=0;i<25;i++){const[,c]=rc(i,5);let cls='';
-    if(c<4&&DW[ek(i,i+1)])cls+=' wr';if(i+5<25&&DW[ek(i,i+5)])cls+=' wb';
-    if(i===12)cls+=' src';
-    const l=Math.min(92,58+d[i]*6);
-    h+=`<span class="${cls.trim()}" style="--l:${l}%">${d[i]}</span>`}
-  demo.innerHTML=h;
+  const H=hexLayout(2),edges=[ek(4,9),ek(5,9),ek(9,10),ek(4,5)],DW={};edges.forEach(k=>DW[k]=true);
+  const d=bfs([H.center],DW,2);let polys='',walls='',nums='';
+  for(let i=0;i<H.V;i++){
+    const[x,y]=H.pos[i],hr=H.unit*0.95,pts=[];
+    for(let k=0;k<6;k++){const a=(Math.PI/180)*(60*k-30);pts.push((x+hr*Math.cos(a)).toFixed(1)+','+(y+hr*Math.sin(a)).toFixed(1))}
+    const l=Math.min(92,56+d[i]*8),fill=i===H.center?'#181d27':`hsl(48 92% ${l}%)`,tc=i===H.center?'#f7c52b':'#181d27';
+    polys+=`<polygon points="${pts.join(' ')}" fill="${fill}" stroke="#332419" stroke-width="1"/>`;
+    nums+=`<text x="${x.toFixed(1)}" y="${(y+2.8).toFixed(1)}" text-anchor="middle" font-size="8" font-weight="900" fill="${tc}" font-family="Noto Sans KR,sans-serif">${d[i]}</text>`;
+  }
+  for(const k of edges){
+    const[a,b]=k.split('-').map(Number),[xa,ya]=H.pos[a],[xb,yb]=H.pos[b];
+    const mx=(xa+xb)/2,my=(ya+yb)/2,dx=xb-xa,dy=yb-ya,len=Math.hypot(dx,dy),px=-dy/len*(H.unit*0.52),py=dx/len*(H.unit*0.52);
+    walls+=`<line x1="${(mx-px).toFixed(1)}" y1="${(my-py).toFixed(1)}" x2="${(mx+px).toFixed(1)}" y2="${(my+py).toFixed(1)}" stroke="#d6283a" stroke-width="3.2" stroke-linecap="round"/>`;
+  }
+  demo.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${polys}${walls}${nums}</svg>`;
 }
 // 우승 칭호 (GPT 6종 + 기본)
 function earnedTitles(wi){
@@ -2105,19 +2174,19 @@ function resumeGame(){
 }
 let setupCfg={n:4,mode:'normal',list:CNAME.map((name,i)=>({name,cpu:i>0}))};
 function renderSetup(){
-  const is6=setupCfg.n>=5,sp=is6?15:20;
-  $('#segCount').innerHTML=[2,3,4,5,6].map(n=>`<button class="${setupCfg.n===n?'sel':''}" onclick="setupCfg.n=${n};renderSetup()">${n}명${n>=5?' (6×6)':''}</button>`).join('');
+  const isBig=setupCfg.n>=4,sp=isBig?15:20,cells=isBig?37:19,mw=isBig?54:24;
+  $('#segCount').innerHTML=[2,3,4,5,6].map(n=>`<button class="${setupCfg.n===n?'sel':''}" onclick="setupCfg.n=${n};renderSetup()">${n}명 (${n>=4?'37칸':'19칸'})</button>`).join('');
   $('#segMode').innerHTML=[['normal','보통'],['hard','어려움 · 특수 경찰']].map(([m,l])=>`<button class="${setupCfg.mode===m?'sel':''}" onclick="setupCfg.mode='${m}';renderSetup()">${l}</button>`).join('');
   const mn=$('#modeNote');
   mn.textContent=(setupCfg.mode==='hard'
     ?`🚐 ${sp}라운드마다 기동대(벽길 2칸) → 🚁 헬기(벽 무시 1칸)가 번갈아 출동하고, 컴퓨터도 더 영리해져요!`
     :`🚓 ${sp}라운드마다 순찰차가 1명씩 출동해요. 축제 규칙을 차분히 익히며 즐기기 좋아요.`)
-    +(is6?' (6×6 확장: 가운데 2×2 경찰서 · 시작 경찰 1명 · 벽 최대 25개)':'');
+    +` (${cells}칸 카탄 정육각 · 정중앙 경찰서 1칸 · 시작 경찰 1명 · 벽 최대 ${mw}개)`;
   mn.classList.add('on');mn.classList.toggle('hard',setupCfg.mode==='hard');
   const list=setupCfg.list.slice(0,setupCfg.n);
   $('#setupPlayers').innerHTML=list.map((p,i)=>`<div class="setup-row" style="--pc:${COLORS[i]}"><span class="pnum">${i+1}P</span>
     <input value="${esc(p.name)}" maxlength="12" aria-label="${i+1}P 팀 이름" oninput="setupCfg.list[${i}].name=this.value"><span class="ptrait">${CTRAIT[i]}</span><span class="seg"><button class="${p.cpu?'':'sel'}" aria-pressed="${!p.cpu}" onclick="setupCfg.list[${i}].cpu=false;renderSetup()">${p.cpu?'👤 사람':'✓ 👤 사람'}</button><button class="${p.cpu?'sel':''}" aria-pressed="${p.cpu}" onclick="setupCfg.list[${i}].cpu=true;renderSetup()">${p.cpu?'✓ 🤖 컴퓨터':'🤖 컴퓨터'}</button></span></div>`).join('');
-  const c=list.filter(p=>p.cpu).length,h=setupCfg.n-c,szTxt=is6?'6×6 확장 보드':'5×5 보드';
+  const c=list.filter(p=>p.cpu).length,h=setupCfg.n-c,szTxt=`${cells}칸 카탄 정육각`;
   const sum=$('#setupSummary');
   if(sum)sum.textContent=c===0?`현재 설정 (${szTxt}): 👤 사람 ${h}명 (친구들과 돌아가며!)`:h===0?`현재 설정 (${szTxt}): 🤖 컴퓨터 ${c}명 (AI 관전 모드)`:`현재 설정 (${szTxt}): 👤 사람 ${h}명 · 🤖 컴퓨터 ${c}명`;
 }
@@ -2126,12 +2195,12 @@ function startFromSetup(){newGame(setupCfg.list.slice(0,setupCfg.n).map((p,i)=>(
 // ===== 튜토리얼 =====
 const STEPS=[
  {t:`<b>달빛 마을 숨바꼭질 축제에 온 걸 환영해요!</b> 경찰은 최단 길로 다가오고, 여러분은 자원을 모으며 축제 종이 울릴 때까지 피하면 돼요.<br>지금부터 한 단계씩 직접 해 볼게요. (상대는 파란색 파도 팀이에요)`,btn:'시작하기'},
- {t:`<b>① 맵</b> — 5×5 칸이에요. 가운데를 뺀 칸마다 <b>자원</b>이 하나씩 있어요.<br>🌲나무 · 🟤흙 · ⚙️철 · 🌾밀 · 🐑양 — 도망자가 멈춘 칸의 자원을 얻어요.`,glow:['#board'],btn:'다음'},
+ {t:`<b>① 맵</b> — 카탄 모양 <b>19칸 정육각</b> 보드예요. 정중앙 경찰서를 뺀 칸마다 <b>자원</b>이 하나씩 있어요.<br>🌲나무 · 🟤흙 · ⚙️철 · 🌾밀 · 🐑양 — 도망자가 멈춘 칸의 자원을 얻어요.`,glow:['#board'],btn:'다음'},
  {t:`<b>② 경찰 🚓</b> — 가운데 칸(경찰서)에서 시작해요. 경찰은 <b>정해진 규칙</b>대로만 움직여요.<br>👉 벽을 돌아서 갔을 때 <b>가장 가까운 도망자</b>를 찾아 <b>가장 짧은 길로 1칸</b> 가요.<br><b>노란 점선 동그라미</b> = 경찰이 노리는 도망자, <b>노란 화살표</b> = 다음에 갈 칸이에요. (위의 "경찰 생각 보기")`,glow:['.police'],btn:'다음'},
- {t:`<b>③ 내 도망자</b> — 빨간 동그라미가 내 팀(불콩) 도망자예요. 원래는 1→2→3→4→4→3→2→1 순서로 하나씩 놓는데, 튜토리얼이라 미리 놓아 뒀어요.<br>앗! <b>1번</b>이 경찰 바로 옆이에요 (<b style="color:#dc2626">!</b> 표시). 다음 경찰 차례에 잡혀요!`,glow:['.runner.p0'],btn:'다음'},
+ {t:`<b>③ 내 도망자</b> — 빨간 망토 말이 내 팀(불콩) 도망자예요. 원래는 1→2→3→4→4→3→2→1 순서로 하나씩 놓는데, 튜토리얼이라 미리 놓아 뒀어요.<br>앗! <b>1번</b>이 경찰 바로 옆이에요 (<b style="color:#dc2626">!</b> 표시). 다음 경찰 차례에 잡혀요!`,glow:['.runner.p0'],btn:'다음'},
  {t:`<b>④ 주사위 굴리기</b> — 주사위 2개를 굴려서 <b>큰 수 − 작은 수</b>만큼 움직여요.<br>오른쪽의 <b>🎲 주사위 굴리기</b>를 눌러 보세요.`,glow:['#btnRoll'],allow:['roll'],on:'rolled'},
  {t:`<b>5 − 2 = 3칸!</b> 도망자 1개를 3칸 움직일 수 있어요.<br>위험한 <b>1번 도망자</b>를 눌러 보세요.`,glow:['.runner.can'],allow:['select'],only:1,on:'selected'},
- {t:`<b>⑤ 한 칸씩 직접 이동 (3칸)</b> — 초록으로 빛나는 칸을 <b>한 칸씩 3번</b> 눌러 움직여 보세요! (실수하면 <b>↩ 한 칸 뒤로</b>)<br>규칙: 지나온 칸·다른 도망자 ❌, 🚓 경찰 칸·🚨 경찰서 칸 지나가기 ⭕ (경찰서는 멈추면 자원 없음 · 증원 주의!). 경찰에게서 <b>먼 곳</b>으로 가 보세요.`,allow:['select','move'],only:1,on:'moved'},
+ {t:`<b>⑤ 한 칸씩 직접 이동 (3칸)</b> — 초록으로 빛나는 육각 칸을 <b>한 칸씩 3번</b> 눌러 움직여 보세요! (실수하면 <b>↩ 한 칸 뒤로</b>)<br>규칙: 지나온 칸·다른 도망자 ❌, 🚓 경찰 칸·🚨 경찰서 칸 지나가기 ⭕ (경찰서는 멈추면 자원 없음 · 증원 주의!). 경찰에게서 <b>먼 곳</b>으로 가 보세요.`,allow:['select','move'],only:1,on:'moved'},
  {t:`<b>잘했어요!</b> 멈춘 칸의 자원을 1장 얻었어요. 오른쪽 플레이어 표에서 확인해 보세요.<br>(처음에는 누구나 🌲나무 🟤흙 ⚙️철을 1장씩 가지고 시작해요)`,glow:['#pl0'],btn:'다음'},
  {t:`<b>⑥ 벽 세우기 🧱</b> — 🌲+🟤+⚙️ 1장씩 내면 칸과 칸 사이에 벽을 세워요. 벽은 <b>경찰도 도망자도</b> 못 지나가요.<br><b>벽 세우기</b>를 누르고 → 판 위의 노란 점선(벽 자리) 하나를 누르세요. 경찰과 내 도망자 사이를 막으면 좋아요!<br><small>※ 어떤 칸도 완전히 갇히게 만들 수는 없어서, 그런 자리는 안 나와요.</small>`,glow:['#btnWall'],allow:['wall'],on:'wall'},
  {t:`벽이 생겼어요! 경찰은 이제 벽을 <b>돌아서</b> 가야 해요. 화살표가 바뀌었는지 보세요.<br>할 일을 다 했으니 <b>차례 끝</b>을 눌러요.`,glow:['#btnEnd'],allow:['end'],on:'ended'},
@@ -2140,14 +2209,14 @@ const STEPS=[
  {t:`라운드 2! 다시 내 차례예요. 주사위를 굴려 보세요.`,glow:['#btnRoll'],allow:['roll'],on:'rolled'},
  {t:`<b>4, 4 — 같은 수!</b> 움직이지 않는 대신 내 도망자가 있는 <b>모든 칸</b>의 자원을 1장씩 얻었어요. 도망자가 많을수록 많이 얻어요!<br><small>※ 주사위 수만큼 끝까지 갈 수 있는 도망자가 하나도 없을 때도 이렇게 자원을 모아요.</small>`,glow:['#pl0'],btn:'다음'},
  {t:`<b>⑧ 동료 합류 ➕</b> — 5종류 자원을 <b>2장씩</b>(모두 10장) 모으면 도망자 동료가 1명 더 합류해요.<br>튜토리얼이라 자원을 채워 줬어요 🎁. <b>➕ 동료 합류</b>를 누르고 → 하얀 테두리 빈칸을 눌러요. 경찰에게서 먼 곳이 좋아요!`,glow:['#btnBuy'],allow:['buy'],on:'bought',enter:()=>{TYPES.forEach(t=>S.players[0].res[t]=Math.max(2,S.players[0].res[t]))}},
- {t:`<b>멋진 한 판이었어요! 🎉</b> 이제 경찰의 화살표를 읽고, 벽과 양 미끼·야시장 3:1 교환을 똑똑하게 써서 달빛 마을의 숨바꼭질 왕에 도전해 봐요.<br>• <b>20라운드마다</b> 경찰이 1명씩 늘어나요 (위에 남은 라운드가 보여요). 그 전에 동료를 늘리고 벽을 세워 두세요!<br>• 이제 <b>📢 양 사이렌 유인</b>(🌾+🐑로 경찰 1명을 미끼 쪽으로)과 <b>🔄 야시장 3:1 교환</b>도 쓸 수 있어요. 자세한 건 "규칙"에 있어요.<br>• 도망자가 모두 잡히면 탈락, <b>마지막까지 남은 팀</b>이 이겨요.<br>이 판을 그대로 계속해도 되고, 새 게임을 시작해도 돼요.`,free:true,btns:[['이 판 계속하기',()=>{TUT=null;S.tutorial=false;save();render()}],['🎲 새 게임',()=>{resetSession();TUT=null;S=null;showScreen('setup')}]]}
+ {t:`<b>멋진 한 판이었어요! 🎉</b> 이제 경찰의 화살표를 읽고, 벽과 양 미끼·야시장 3:1 교환을 똑똑하게 써서 달빛 마을의 숨바꼭질 왕에 도전해 봐요.<br>• <b>19칸(2~3명)은 20라운드마다, 37칸(4~6명)은 15라운드마다</b> 경찰이 1명씩 늘어나요 (위에 남은 라운드가 보여요). 그 전에 동료를 늘리고 벽을 세워 두세요!<br>• 이제 <b>📢 양 사이렌 유인</b>(🌾+🐑로 경찰 1명을 미끼 쪽으로)과 <b>🔄 야시장 3:1 교환</b>도 쓸 수 있어요. 자세한 건 "규칙"에 있어요.<br>• 도망자가 모두 잡히면 탈락, <b>마지막까지 남은 팀</b>이 이겨요.<br>이 판을 그대로 계속해도 되고, 새 게임을 시작해도 돼요.`,free:true,btns:[['이 판 계속하기',()=>{TUT=null;S.tutorial=false;save();render()}],['🎲 새 게임',()=>{resetSession();TUT=null;S=null;showScreen('setup')}]]}
 ];
 function startTutorial(){
   resetSession();
-  const b=[];for(let i=0;i<25;i++)b.push(i===12?null:TYPES[(i*3+Math.floor(i/5))%5]);
-  S=newState([mkPlayer(CNAME[0],0,false),mkPlayer(CNAME[1],1,true)],b,'normal',5);
+  const b=[];for(let i=0;i<19;i++)b.push(i===9?null:TYPES[(i*3+Math.floor(i/4))%5]);
+  S=newState([mkPlayer(CNAME[0],0,false),mkPlayer(CNAME[1],1,true)],b,'normal',2);
   S.tutorial=true;
-  addRunner(0,7);addRunner(0,24);addRunner(1,0);addRunner(1,19);
+  addRunner(0,4);addRunner(0,18);addRunner(1,0);addRunner(1,15);
   S.cur=0;S.phase='roll';S.forced=[[5,2],[3,3],[4,4]];
   S.log=['📘 튜토리얼 시작'];
   TUT={i:0};busy=false;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
@@ -2212,13 +2281,14 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Backspace'&&humanTurn()&&S.phase==='move'&&UI.walk&&UI.walk.path.length>1){
     undoWalkStep();e.preventDefault();return;
   }
-  const DIR={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
-  if(DIR[e.key]&&humanTurn()&&S.phase==='move'&&UI.walk&&allowed('move')){
+  const HEX_KEY={q:[0,-1],e:[1,-1],a:[-1,0],d:[1,0],z:[-1,1],c:[0,1],arrowleft:[-1,0],arrowright:[1,0]};
+  const dk=HEX_KEY[e.key.toLowerCase()];
+  if(dk&&humanTurn()&&S.phase==='move'&&UI.walk&&allowed('move')){
     const wRun=S.runners.find(r=>r.id===UI.walk.id);if(!wRun)return;
     e.preventDefault();
-    const n=N(),cur=UI.walk.path[UI.walk.path.length-1],[r,c]=rc(cur,n),[dr,dc]=DIR[e.key],nr=r+dr,nc=c+dc;
-    if(nr<0||nr>=n||nc<0||nc>=n){playSfx('bump');flashHint('보드 밖으로는 나갈 수 없어요!');return}
-    const nxt=nr*n+nc;
+    const H=hexLayout(RAD()),cur=UI.walk.path[UI.walk.path.length-1],[q,r]=H.coords[cur];
+    const nxt=H.idxMap.get((q+dk[0])+','+(r+dk[1]));
+    if(nxt===undefined){playSfx('bump');flashHint('보드 밖으로는 나갈 수 없어요!');return}
     if(UI.walk.path.length>1&&nxt===UI.walk.path[UI.walk.path.length-2]){undoWalkStep();return}
     if(nextWalkCells(wRun,UI.walk.path,diff()).has(nxt))stepWalk(nxt);
     else explainBlockedStep(wRun,nxt);
