@@ -533,6 +533,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 .bfs-demo.hex-demo{display:block;width:210px;height:196px;border:none;background:transparent;overflow:visible}
 .bfs-demo.hex-demo svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.cell.center .hex-ring polygon{animation:none}}
+.pnum{text-shadow:0 1px 2px rgba(24,14,18,.5)}
 </style>
 </head>
 <body>
@@ -754,7 +755,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 
     <div class="rpane" id="rpStory" data-pane="story">
       <div class="story-quote">달빛 마을에는 해마다 밤새 이어지는 숨바꼭질 축제가 열려요. 도망자 팀은 숲과 밀밭을 누비며 축제 도장을 모으고, 길찾기 AI 경찰대는 “찾았다!” 하고 태그하러 달려와요. 벽을 세우고 양 미끼도 놓으며, 마지막 종이 울릴 때까지 신나는 숨바꼭질을 펼쳐 봐요!</div>
-      <div class="rsec">🎭 축제에 나온 6팀 <small style="font-weight:500;color:var(--muted)">(5~6명 대전 시 감귤·벚꽃 합류)</small></div>
+      <div class="rsec">🎭 축제에 나온 6팀 <small style="font-weight:500;color:var(--muted)">(5~6명 대전 시 민트·벚꽃 합류)</small></div>
       <div class="team-grid" id="teamGrid"></div>
       <div class="rsec">🎪 축제 행동 4가지</div>
       <div class="rgrid">
@@ -815,10 +816,11 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 // ===== 기본 데이터 =====
 const TYPES=['wood','dirt','iron','wheat','sheep'];
 const RES={wood:{n:'나무',i:'🌲',bg:'#dbe8cf'},dirt:{n:'흙',i:'🟤',bg:'#ead9c4'},iron:{n:'철',i:'⚙️',bg:'#dbe0e6'},wheat:{n:'밀',i:'🌾',bg:'#f4e6b2'},sheep:{n:'양',i:'🐑',bg:'#eef1e8'}};
-const COLORS=['#d94841','#3574cc','#2e935a','#8852bf','#de6e26','#d9568e'];
-const COLORS_DK=['#962925','#1e498a','#195e37','#572c85','#96410f','#8f2a57'];
-const COLORS_LT=['#f28882','#7bb0f2','#6fd199','#be96eb','#f7a66d','#f497bf'];
-const CNAME=['불콩','파도','잎새','포도','감귤','벚꽃'];
+const COLORS=['#dc2626','#1d4ed8','#15803d','#7c3aed','#06b6d4','#e6007e'];
+const COLORS_DK=['#991b1b','#1e3a8a','#14532d','#4c1d95','#0e7490','#9e0057'];
+const COLORS_LT=['#f87171','#60a5fa','#4ade80','#a78bfa','#67e8f9','#ff7ac4'];
+const COLORS_TXT=['#b91c1c','#1d4ed8','#15803d','#6d28d9','#0e7490','#be0068'];
+const CNAME=['불콩','파도','잎새','포도','민트','벚꽃'];
 const CTRAIT=['씩씩한 선두','화살표 길잡이','든든한 벽 장인','야시장 단골','골목 질주왕','달빛 술래잡기'];
 const PTYPE={patrol:{i:'🚓',n:'순찰차',c:'#f6c419',l:'순찰'},swat:{i:'🚐',n:'기동대',c:'#ff6b35',l:'기동2'},heli:{i:'🚁',n:'헬기',c:'#38bdf8',l:'헬기'}};
 const HEX_DIRS=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
@@ -889,7 +891,7 @@ function nextFirst(prev){
   for(let k=1;k<=n;k++){const idx=(prev+k)%n;if(S.players[idx].alive)return idx}
   return Math.max(0,S.players.findIndex(p=>p.alive));
 }
-const dname=p=>`<b style="color:${COLORS[p]}">${esc(S.players[p].name)}</b>`;
+const dname=p=>`<b style="color:${COLORS_TXT[p]||COLORS[p]}">${esc(S.players[p].name)}</b>`;
 function log(t){S.log.unshift(t);if(S.log.length>80)S.log.pop()}
 function save(){if(S&&!TUT&&S.phase!=='over'){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}}
 function addPolice(cell,type){const p={id:S.nid++,cell,type:PTYPE[type]?type:'patrol'};S.police.push(p);return p}
@@ -1713,8 +1715,11 @@ function initBoardDOM(){
 }
 function setHTML(el,key,html){if(BOARD[key]!==html){BOARD[key]=html;el.innerHTML=html}}
 function runnerHTML(run,cls,danger){
-  const o=run.owner,col=COLORS[o]||'#d94841',dk=COLORS_DK[o]||'#962925',lt=COLORS_LT[o]||'#f28882';
+  const o=run.owner,col=COLORS[o]||'#dc2626',dk=COLORS_DK[o]||'#991b1b',lt=COLORS_LT[o]||'#f87171';
   const nm=(S&&S.players[o])?esc(S.players[o].name):'';
+  const capTop=o===5
+    ?`<circle cx="34.5" cy="5.5" r="2.2" fill="#fff8fc" stroke="#332419" stroke-width="1.1"/><circle cx="38.5" cy="5.5" r="2.2" fill="#fff8fc" stroke="#332419" stroke-width="1.1"/><circle cx="36.5" cy="3.5" r="2.2" fill="#fff8fc" stroke="#332419" stroke-width="1.1"/><circle cx="36.5" cy="7.5" r="2.2" fill="#fff8fc" stroke="#332419" stroke-width="1.1"/><circle cx="36.5" cy="5.5" r="1.4" fill="#f7c52b"/>`
+    :`<circle cx="36.5" cy="6.2" r="3" fill="#f7c52b" stroke="#332419" stroke-width="1.7"/>`;
   const svg=`<svg class="run-svg" viewBox="0 0 64 68" aria-label="${nm} ${run.num}번 도망자">`
     +`<ellipse cx="34" cy="61" rx="20" ry="6" fill="rgba(24,16,10,.38)"/>`
     +`<ellipse cx="32" cy="57.5" rx="17" ry="6.2" fill="#7c5636" stroke="#332419" stroke-width="2.2"/>`
@@ -1727,7 +1732,7 @@ function runnerHTML(run,cls,danger){
     +`<circle cx="32" cy="18.5" r="10.2" fill="#f7dfc0" stroke="#332419" stroke-width="2.3"/>`
     +`<path d="M21 17C21 9 27 5 34 6C40 7 43 12 42 17Q32 13 21 17Z" fill="${col}" stroke="#332419" stroke-width="2.2" stroke-linejoin="round"/>`
     +`<path d="M25 11Q31 8 36 10" fill="none" stroke="${lt}" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`
-    +`<circle cx="36.5" cy="6.2" r="3" fill="#f7c52b" stroke="#332419" stroke-width="1.7"/>`
+    +capTop
     +`<circle cx="28.6" cy="19.5" r="1.4" fill="#332419"/><circle cx="35.4" cy="19.5" r="1.4" fill="#332419"/>`
     +`<circle cx="26" cy="21.5" r="1.5" fill="#e88d7a" opacity=".55"/><circle cx="38" cy="21.5" r="1.5" fill="#e88d7a" opacity=".55"/>`
     +`<circle cx="32" cy="42.5" r="10.5" fill="#fbf4e2" stroke="#332419" stroke-width="2.1"/>`
