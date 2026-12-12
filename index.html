@@ -545,6 +545,30 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 .bfs-demo.hex-demo svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.cell.center .hex-ring polygon{animation:none}}
 .pnum{text-shadow:0 1px 2px rgba(24,14,18,.5)}
+/* 14. 그림 중심 간편 튜토리얼 카드 */
+#tutBox{padding:12px 16px;border-radius:12px;border:2px solid #d7cbb2;border-top:6px solid var(--tape);box-shadow:0 6px 20px rgba(0,0,0,.35);line-height:1.45}
+#tutBox .tut-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+#tutBox .step{font-size:12.5px;font-weight:800;color:#6c5c42;white-space:nowrap}
+#tutBox .tut-prog{flex:1;height:6px;background:#e4dcc9;border-radius:999px;overflow:hidden}
+#tutBox .tut-prog i{display:block;height:100%;background:linear-gradient(90deg,#f59e0b,var(--tape));border-radius:999px;transition:width .25s ease}
+#tutBox .tut-wrap{display:flex;align-items:center;gap:14px}
+#tutBox .tut-pic{flex:0 0 184px;width:184px;height:98px;border-radius:10px;background:radial-gradient(circle at 50% 45%,#24304a 0%,#151c2c 88%);border:2px solid #35415e;box-shadow:inset 0 0 12px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.22);overflow:hidden;display:flex;align-items:center;justify-content:center}
+#tutBox .tut-pic svg{width:100%;height:100%;display:block}
+#tutBox .tut-body{flex:1;min-width:0}
+#tutBox .tut-h{font-size:18px;font-weight:900;color:var(--ink);line-height:1.3;margin:0 0 4px}
+#tutBox .tut-p{font-size:14.5px;font-weight:600;color:#3d4450;margin:0}
+#tutBox .tut-p b{color:var(--ink)}
+#tutBox .tut-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#tutBox .tut-mini{background:#fffdf7;border:1.5px solid #d6cbb3;border-radius:9px;padding:7px 8px;text-align:center;font-size:12.5px;line-height:1.35;color:#3d4450}
+#tutBox .tut-mini .tm-ico{display:block;font-size:16px;font-weight:900;margin-bottom:2px;color:var(--ink)}
+#tutBox .tut-mini b{display:block;font-size:13px;color:var(--ink)}
+#tutBox .btns{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tutBox .btns .quit{padding:6px 10px;font-size:13px}
+@media (max-width:640px){
+  #tutBox .tut-wrap{flex-direction:column;align-items:stretch;gap:10px}
+  #tutBox .tut-pic{flex:none;width:100%;max-width:260px;height:112px;margin:0 auto}
+  #tutBox .tut-cards{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -2207,24 +2231,166 @@ function renderSetup(){
 }
 function startFromSetup(){newGame(setupCfg.list.slice(0,setupCfg.n).map((p,i)=>({name:p.name.trim()||CNAME[i],cpu:p.cpu})),setupCfg.mode)}
 
-// ===== 튜토리얼 =====
+// ===== 튜토리얼 (그림 중심) =====
+function tutArt(key){
+  const hx=(cx,cy,r,fill,stroke='#334155',sw=2,dash='')=>{
+    const pts=Array.from({length:6},(_,k)=>{
+      const a=(-90+60*k)*Math.PI/180;
+      return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1);
+    }).join(' ');
+    return `<polygon points="${pts}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+  };
+  const mRun=(cx,cy,col='#d93829',dk='#8f1f16',danger=false)=>{
+    const bub=danger?`<circle cx="${cx+10}" cy="${cy-12}" r="6" fill="#f7c52b" stroke="#2b1d12" stroke-width="1.4"/><text x="${cx+10}" y="${cy-8.5}" text-anchor="middle" font-size="9" font-weight="900" fill="#2b1d12">!</text>`:'';
+    return `<g><ellipse cx="${cx}" cy="${cy+11}" rx="8" ry="3" fill="rgba(0,0,0,.38)"/>`
+      +`<path d="M${cx-7} ${cy+10} L${cx-4.5} ${cy-2} Q${cx} ${cy-5} ${cx+4.5} ${cy-2} L${cx+7} ${cy+10} Z" fill="${col}" stroke="#2b1d12" stroke-width="1.5"/>`
+      +`<path d="M${cx} ${cy-3} L${cx+7} ${cy+10} L${cx} ${cy+10} Z" fill="${dk}" opacity=".45"/>`
+      +`<circle cx="${cx}" cy="${cy-6.5}" r="4.5" fill="#fde3c8" stroke="#2b1d12" stroke-width="1.5"/>`
+      +`<path d="M${cx-5.5} ${cy-7.5} Q${cx} ${cy-14.5} ${cx+5.5} ${cy-7.5} Z" fill="${col}" stroke="#2b1d12" stroke-width="1.4"/>`
+      +`<circle cx="${cx}" cy="${cy+3}" r="1.8" fill="#fbf4e2" stroke="#2b1d12" stroke-width="1.1"/>${bub}</g>`;
+  };
+  const mCop=(cx,cy)=>`<g><ellipse cx="${cx}" cy="${cy+9.5}" rx="12" ry="3.2" fill="rgba(0,0,0,.42)"/>`
+    +`<rect x="${cx-12}" y="${cy-4}" width="24" height="12" rx="4.5" fill="#1e293b" stroke="#f8f2e4" stroke-width="1.5"/>`
+    +`<rect x="${cx-4}" y="${cy-4}" width="8" height="12" fill="#f8fafc"/>`
+    +`<rect x="${cx-8.5}" y="${cy-8.5}" width="17" height="6.5" rx="2.5" fill="#334155" stroke="#f8f2e4" stroke-width="1.3"/>`
+    +`<rect x="${cx-6}" y="${cy-7}" width="12" height="3.5" rx="1" fill="#7dd3fc"/>`
+    +`<rect x="${cx-5}" y="${cy-10.5}" width="4.8" height="2.6" rx="1" fill="#ff4757"/><rect x="${cx+.2}" y="${cy-10.5}" width="4.8" height="2.6" rx="1" fill="#38bdf8"/></g>`;
+  const mDie=(x,y,n,rot=0)=>{
+    const P={1:[[14,14]],2:[[8,8],[20,20]],3:[[8,8],[14,14],[20,20]],4:[[8,8],[20,8],[8,20],[20,20]],5:[[8,8],[20,8],[14,14],[8,20],[20,20]],6:[[8,7.5],[20,7.5],[8,14],[20,14],[8,20.5],[20,20.5]]}[n]||[[14,14]];
+    const tr=rot?` transform="rotate(${rot} ${x+14} ${y+14})"`:'';
+    return `<g${tr}><rect x="${x}" y="${y}" width="28" height="28" rx="6" fill="#fffdf7" stroke="#2b1d12" stroke-width="2"/>`
+      +P.map(([px,py])=>`<circle cx="${x+px}" cy="${y+py}" r="2.3" fill="${n===1?'#dc2626':'#1e293b'}"/>`).join('')+`</g>`;
+  };
+  const mWall=(x1,y1,x2,y2)=>`<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fffdf5" stroke-width="8.5" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#141824" stroke-width="5.6" stroke-linecap="round"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffe135" stroke-width="5.6" stroke-dasharray="5.5 5.5"/></g>`;
+  const defs=`<defs>`
+    +`<marker id="taY" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#f7c52b"/></marker>`
+    +`<marker id="taG" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#4ade80"/></marker>`
+    +`<marker id="taR" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="#ef4444"/></marker>`
+    +`</defs>`;
+  let body='';
+  if(key==='intro'){
+    body=`<circle cx="156" cy="22" r="12" fill="#ffe9a8" opacity=".92"/><circle cx="161" cy="19" r="10.5" fill="#1e273e"/>`
+      +hx(50,56,28,'#2c3c5c','#5d88d6',2)+hx(124,56,28,'#263452','#f7c52b',2)
+      +`<line x1="20" y1="49" x2="32" y2="49" stroke="#f7c52b" stroke-width="2" stroke-linecap="round" opacity=".7"/>`
+      +`<line x1="16" y1="57" x2="30" y2="57" stroke="#f7c52b" stroke-width="2" stroke-linecap="round" opacity=".5"/>`
+      +mRun(50,56,'#d93829','#8f1f16',false)+mCop(124,57)
+      +`<line x1="103" y1="55" x2="73" y2="55" stroke="#f7c52b" stroke-width="3" stroke-dasharray="4 3" marker-end="url(#taY)"/>`;
+  }else if(key==='map'){
+    body=hx(64,49,17,'#1d3a72','#f7c52b',2.2)
+      +`<text x="64" y="54" text-anchor="middle" font-size="13">🚨</text>`
+      +hx(34,32,16,'#6a392c','#e86a3a',1.8)+`<text x="34" y="37" text-anchor="middle" font-size="12">🧱</text>`
+      +hx(94,32,16,'#3a4859','#b8c7d9',1.8)+`<text x="94" y="37" text-anchor="middle" font-size="12">🪨</text>`
+      +hx(34,66,16,'#2b406b','#4a80e8',1.8)+`<text x="34" y="71" text-anchor="middle" font-size="12">⚙️</text>`
+      +hx(94,66,16,'#61324b','#e85c98',1.8)+`<text x="94" y="71" text-anchor="middle" font-size="12">🧸</text>`
+      +hx(64,17,14,'#224d47','#26c2a8',1.8)+`<text x="64" y="21.5" text-anchor="middle" font-size="11">📡</text>`
+      +hx(150,49,21,'#6a392c','#4ade80',2.2)+mRun(150,51,'#d93829','#8f1f16',false)
+      +`<rect x="135" y="13" width="30" height="18" rx="9" fill="#f7c52b" stroke="#2b1d12" stroke-width="1.5"/>`
+      +`<text x="150" y="25.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#2b1d12">+1</text>`;
+  }else if(key==='police'){
+    body=hx(44,50,27,'#1d3a72','#f7c52b',2)+hx(138,50,27,'#2c3c5c','#5d88d6',2)
+      +`<circle cx="138" cy="50" r="20" fill="none" stroke="#f7c52b" stroke-width="2.4" stroke-dasharray="4 3"/>`
+      +mCop(44,52)+mRun(138,51,'#d93829','#8f1f16',false)
+      +`<line x1="65" y1="49" x2="113" y2="49" stroke="#f7c52b" stroke-width="3.5" stroke-dasharray="5 3" marker-end="url(#taY)"/>`;
+  }else if(key==='danger'){
+    body=hx(56,52,27,'#1d3a72','#93c5fd',2)+hx(124,52,27,'#6a392c','#ef4444',2.5)
+      +mCop(56,54)+mRun(124,54,'#d93829','#8f1f16',true)
+      +`<line x1="76" y1="51" x2="103" y2="51" stroke="#ef4444" stroke-width="3" stroke-dasharray="3 3" marker-end="url(#taR)"/>`;
+  }else if(key==='diceDiff'){
+    body=mDie(16,35,5,-5)
+      +`<text x="58" y="55" text-anchor="middle" font-size="22" font-weight="900" fill="#ffe9a8">−</text>`
+      +mDie(72,35,2,4)
+      +`<text x="114" y="55" text-anchor="middle" font-size="20" font-weight="900" fill="#ffe9a8">=</text>`
+      +`<rect x="128" y="34" width="44" height="30" rx="15" fill="#4ade80" stroke="#14532d" stroke-width="2"/>`
+      +`<text x="150" y="54.5" text-anchor="middle" font-size="16" font-weight="900" fill="#14331f">3칸</text>`;
+  }else if(key==='pickRunner'){
+    body=hx(92,50,31,'#2c3c5c','#fff9e6',2.2,'5 3')
+      +`<ellipse cx="92" cy="61" rx="16" ry="6" fill="rgba(247,197,43,.25)" stroke="#fff9e6" stroke-width="2.2" stroke-dasharray="4 3"/>`
+      +mRun(92,49,'#d93829','#8f1f16',true)
+      +`<path d="M111 63 L127 72 L120 75 L123 84 L117 86 L114 77 L108 81 Z" fill="#fffdf7" stroke="#1e293b" stroke-width="1.6"/>`;
+  }else if(key==='walk'){
+    body=hx(30,52,19,'#263452','#fff',1.8,'4 2')
+      +hx(70,32,19,'#1d4d3a','#4ade80',2.2)+hx(112,32,19,'#1d4d3a','#4ade80',2.2)+hx(152,52,19,'#1f6142','#facc15',2.8)
+      +hx(112,72,19,'#3c2b3a','#ef4444',1.8)
+      +mRun(30,53,'#d93829','#8f1f16',false)+mCop(70,34)+mRun(112,73,'#3b82f6','#1e40af',false)
+      +`<text x="70" y="12" text-anchor="middle" font-size="11">⭕</text>`
+      +`<text x="135" y="83" text-anchor="middle" font-size="11">❌</text>`
+      +`<path d="M41 44 L59 35 M83 32 L99 32 M124 37 L141 46" fill="none" stroke="#4ade80" stroke-width="2.8" marker-end="url(#taG)"/>`
+      +`<text x="152" y="57" text-anchor="middle" font-size="13" font-weight="900" fill="#facc15">3</text>`;
+  }else if(key==='gain'){
+    body=hx(44,50,26,'#6a392c','#4ade80',2.4)+mRun(44,51,'#d93829','#8f1f16',false)
+      +`<line x1="74" y1="49" x2="96" y2="49" stroke="#f7c52b" stroke-width="3" marker-end="url(#taY)"/>`
+      +`<rect x="102" y="28" width="70" height="42" rx="10" fill="#fbf4e2" stroke="#6b4e33" stroke-width="2"/>`
+      +`<text x="137" y="45" text-anchor="middle" font-size="12" font-weight="900" fill="#2b1d12">🧱 +1</text>`
+      +`<text x="137" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#6b4e33">🪨1 ⚙️1</text>`;
+  }else if(key==='wall'){
+    body=`<rect x="34" y="6" width="116" height="20" rx="10" fill="#fbf4e2" stroke="#6b4e33" stroke-width="1.5"/>`
+      +`<text x="92" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#2b1d12">🧱 + 🪨 + ⚙️ → 🚧</text>`
+      +hx(52,61,24,'#1d3a72','#93c5fd',2)+hx(132,61,24,'#6a392c','#4ade80',2)
+      +mCop(52,62)+mRun(132,62,'#d93829','#8f1f16',false)
+      +mWall(92,38,92,84)
+      +`<line x1="71" y1="60" x2="84" y2="60" stroke="#ef4444" stroke-width="2.6"/><text x="86" y="54" text-anchor="middle" font-size="12" font-weight="900" fill="#ef4444">✕</text>`;
+  }else if(key==='detour'){
+    body=hx(44,54,23,'#1d3a72','#93c5fd',1.8)+hx(92,26,20,'#2b406b','#f7c52b',2,'4 2')+hx(140,54,23,'#6a392c','#4ade80',2)
+      +mCop(44,55)+mRun(140,55,'#d93829','#8f1f16',false)
+      +mWall(92,42,92,76)+`<text x="80" y="60" text-anchor="middle" font-size="13" font-weight="900" fill="#ef4444">✕</text>`
+      +`<path d="M48 39 Q92 8 131 38" fill="none" stroke="#f7c52b" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#taY)"/>`;
+  }else if(key==='doubleCpu'){
+    body=mDie(14,35,3,0)+`<text x="48" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#ffe9a8">=</text>`+mDie(56,35,3,0)
+      +hx(112,33,19,'#263b5e','#60a5fa',2)+mRun(112,34,'#3b82f6','#1d4ed8',false)
+      +hx(148,63,19,'#263b5e','#60a5fa',2)+mRun(148,64,'#3b82f6','#1d4ed8',false)
+      +`<rect x="132" y="13" width="32" height="17" rx="8.5" fill="#60a5fa" stroke="#1e293b" stroke-width="1.4"/>`
+      +`<text x="148" y="25" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">+1</text>`;
+  }else if(key==='policeMove'){
+    body=hx(48,50,25,'#1d3a72','#93c5fd',2)+hx(124,50,25,'#314266','#f7c52b',2.4,'4 2')
+      +mCop(48,52)
+      +`<line x1="72" y1="50" x2="108" y2="50" stroke="#f7c52b" stroke-width="3.6" marker-end="url(#taY)"/>`
+      +`<rect x="75" y="22" width="34" height="17" rx="8.5" fill="#f7c52b" stroke="#2b1d12" stroke-width="1.4"/>`
+      +`<text x="92" y="34" text-anchor="middle" font-size="10.5" font-weight="900" fill="#2b1d12">1칸</text>`
+      +`<circle cx="124" cy="50" r="8" fill="none" stroke="#f7c52b" stroke-width="2" stroke-dasharray="3 2"/>`;
+  }else if(key==='rollAgain'){
+    body=mDie(48,35,4,-8)+mDie(104,35,4,8)
+      +`<text x="92" y="25" text-anchor="middle" font-size="15">✨</text>`
+      +`<rect x="64" y="72" width="56" height="18" rx="9" fill="#f7c52b" stroke="#2b1d12" stroke-width="1.4"/>`
+      +`<text x="92" y="84.5" text-anchor="middle" font-size="10.5" font-weight="900" fill="#2b1d12">🎲 탭!</text>`;
+  }else if(key==='doubleMe'){
+    body=mDie(14,35,4,0)+`<text x="48" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#ffe9a8">=</text>`+mDie(56,35,4,0)
+      +hx(112,33,19,'#6a392c','#4ade80',2.2)+mRun(112,34,'#d93829','#8f1f16',false)
+      +hx(148,63,19,'#2b406b','#4ade80',2.2)+mRun(148,64,'#d93829','#8f1f16',false)
+      +`<rect x="132" y="13" width="36" height="18" rx="9" fill="#4ade80" stroke="#14532d" stroke-width="1.4"/>`
+      +`<text x="150" y="25.5" text-anchor="middle" font-size="10" font-weight="900" fill="#14331f">모두+1</text>`;
+  }else if(key==='recruit'){
+    body=`<rect x="10" y="24" width="84" height="48" rx="10" fill="#fbf4e2" stroke="#6b4e33" stroke-width="2"/>`
+      +`<text x="52" y="44" text-anchor="middle" font-size="11.5" font-weight="900" fill="#2b1d12">🧱🪨⚙️🧸📡</text>`
+      +`<text x="52" y="62" text-anchor="middle" font-size="11.5" font-weight="900" fill="#b45309">각 2장씩!</text>`
+      +`<line x1="98" y1="49" x2="117" y2="49" stroke="#4ade80" stroke-width="3" marker-end="url(#taG)"/>`
+      +hx(148,50,24,'#2c3c5c','#fffdf5',2.6,'4 2')+mRun(148,51,'#d93829','#8f1f16',false)
+      +`<text x="148" y="17" text-anchor="middle" font-size="11.5" font-weight="900" fill="#4ade80">+ 동료!</text>`;
+  }else{
+    body=hx(42,54,22,'#6a392c','#4ade80',2)+hx(142,54,22,'#224d47','#f7c52b',2)
+      +mRun(42,55,'#d93829','#8f1f16',false)+mCop(114,61)
+      +mWall(76,34,76,76)+`<text x="142" y="59" text-anchor="middle" font-size="14">📡</text>`
+      +`<line x1="126" y1="54" x2="136" y2="54" stroke="#f7c52b" stroke-width="2.5" marker-end="url(#taY)"/>`
+      +`<text x="92" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#ffe9a8">🏆 끝까지 생존!</text>`;
+  }
+  return `<svg viewBox="0 0 184 98" aria-hidden="true">${defs}${body}</svg>`;
+}
 const STEPS=[
- {t:`<b>달빛 마을 숨바꼭질 축제에 온 걸 환영해요!</b> 경찰은 최단 길로 다가오고, 여러분은 자원을 모으며 축제 종이 울릴 때까지 피하면 돼요.<br>지금부터 한 단계씩 직접 해 볼게요. (상대는 파란색 파도 팀이에요)`,btn:'시작하기'},
- {t:`<b>① 맵</b> — <b>19칸 정육각</b> 보드예요. 정중앙 경찰서를 뺀 칸마다 <b>마을 랜드마크와 자원</b>이 하나씩 있어요.<br>🧱벽돌(벽돌 가마터) · 🪨콘크리트(콘크리트 사일로) · ⚙️철(강철 제련소) · 🧸인형(인형 천막관) · 📡전파기(전파 관제탑) — 도망자가 멈춘 곳의 자원을 얻어요.`,glow:['#board'],btn:'다음'},
- {t:`<b>② 경찰 🚓</b> — 가운데 칸(경찰서)에서 시작해요. 경찰은 <b>정해진 규칙</b>대로만 움직여요.<br>👉 벽을 돌아서 갔을 때 <b>가장 가까운 도망자</b>를 찾아 <b>가장 짧은 길로 1칸</b> 가요.<br><b>노란 점선 동그라미</b> = 경찰이 노리는 도망자, <b>노란 화살표</b> = 다음에 갈 칸이에요. (위의 "경찰 생각 보기")`,glow:['.police'],btn:'다음'},
- {t:`<b>③ 내 도망자</b> — 빨간 망토 말이 내 팀(불콩) 도망자예요. 원래는 팀마다 순서대로 번갈아 놓는데, 튜토리얼이라 미리 놓아 뒀어요.<br>앗! <b>한 도망자</b>가 경찰 바로 옆이에요 (<b style="color:#dc2626">!</b> 표시). 다음 경찰 차례에 잡혀요!`,glow:['.runner.p0'],btn:'다음'},
- {t:`<b>④ 주사위 굴리기</b> — 주사위 2개를 굴려서 <b>큰 수 − 작은 수</b>만큼 움직여요.<br>오른쪽의 <b>🎲 주사위 굴리기</b>를 눌러 보세요.`,glow:['#btnRoll'],allow:['roll'],on:'rolled'},
- {t:`<b>5 − 2 = 3칸!</b> 도망자 1개를 3칸 움직일 수 있어요.<br>위험한 <b><span style="color:#dc2626">!</span> 표시 도망자</b>를 눌러 보세요.`,glow:['.runner.can'],allow:['select'],only:1,on:'selected'},
- {t:`<b>⑤ 한 칸씩 직접 이동 (3칸)</b> — 초록으로 빛나는 육각 칸을 <b>한 칸씩 3번</b> 눌러 움직여 보세요! (실수하면 <b>↩ 한 칸 뒤로</b>)<br>규칙: 지나온 칸·다른 도망자 ❌, 🚓 경찰 칸·🚨 경찰서 칸 지나가기 ⭕ (경찰서는 멈추면 자원 없음 · 증원 주의!). 경찰에게서 <b>먼 곳</b>으로 가 보세요.`,allow:['select','move'],only:1,on:'moved'},
- {t:`<b>잘했어요!</b> 멈춘 칸의 자원을 1장 얻었어요. 오른쪽 플레이어 표에서 확인해 보세요.<br>(처음에는 누구나 🧱벽돌 🪨콘크리트 ⚙️철을 1장씩 가지고 시작해요)`,glow:['#pl0'],btn:'다음'},
- {t:`<b>⑥ 벽 세우기 🧱</b> — 🧱+🪨+⚙️ 1장씩 내면 칸과 칸 사이에 벽을 세워요. 벽은 <b>경찰도 도망자도</b> 못 지나가요.<br><b>벽 세우기</b>를 누르고 → 판 위의 노란 점선(벽 자리) 하나를 누르세요. 경찰과 내 도망자 사이를 막으면 좋아요!<br><small>※ 어떤 칸도 완전히 갇히게 만들 수는 없어서, 그런 자리는 안 나와요.</small>`,glow:['#btnWall'],allow:['wall'],on:'wall'},
- {t:`벽이 생겼어요! 경찰은 이제 벽을 <b>돌아서</b> 가야 해요. 화살표가 바뀌었는지 보세요.<br>할 일을 다 했으니 <b>차례 끝</b>을 눌러요.`,glow:['#btnEnd'],allow:['end'],on:'ended'},
- {t:`<b>파도 팀(파랑 · 컴퓨터) 차례</b>예요… 지켜보세요.<br>주사위 <b>두 수가 같으면</b> 움직이지 않는 대신, 자기 도망자가 있는 <b>모든 칸의 자원</b>을 1장씩 얻어요.`,on:'policeReady'},
- {t:`<b>⑦ 경찰 차례 🚓</b> — 모두가 한 번씩 하면 경찰이 1칸 움직여요. 도망자 칸에 들어가면 그 도망자는 <b>잡혀요</b>.<br>화살표를 보면 경찰이 어디로 갈지 미리 알 수 있어요. 이게 이 게임의 핵심! <b>경찰의 생각을 읽고</b> 피하세요.<br><small>같은 거리에 도망자가 둘 이상이면 이번 라운드에 차례가 늦은(후공) 팀을 먼저 쫓아요.</small>`,glow:['.police'],btn:'🚓 경찰 움직이기',act:()=>runPolice(),on:'roundStart'},
- {t:`라운드 2! 다시 내 차례예요. 주사위를 굴려 보세요.`,glow:['#btnRoll'],allow:['roll'],on:'rolled'},
- {t:`<b>4, 4 — 같은 수!</b> 움직이지 않는 대신 내 도망자가 있는 <b>모든 칸</b>의 자원을 1장씩 얻었어요. 도망자가 많을수록 많이 얻어요!<br><small>※ 주사위 수만큼 끝까지 갈 수 있는 도망자가 하나도 없을 때도 이렇게 자원을 모아요.</small>`,glow:['#pl0'],btn:'다음'},
- {t:`<b>⑧ 동료 합류 ➕</b> — 5종류 자원을 <b>2장씩</b>(모두 10장) 모으면 도망자 동료가 1명 더 합류해요.<br>튜토리얼이라 자원을 채워 줬어요 🎁. <b>➕ 동료 합류</b>를 누르고 → 하얀 테두리 빈칸을 눌러요. 경찰에게서 먼 곳이 좋아요!`,glow:['#btnBuy'],allow:['buy'],on:'bought',enter:()=>{TYPES.forEach(t=>S.players[0].res[t]=Math.max(2,S.players[0].res[t]))}},
- {t:`<b>멋진 한 판이었어요! 🎉</b> 이제 경찰의 화살표를 읽고, 벽과 가짜 신호·야시장 3:1 교환을 똑똑하게 써서 달빛 마을의 숨바꼭질 왕에 도전해 봐요.<br>• <b>19칸(2~3명)은 20라운드마다, 37칸(4~6명)은 15라운드마다</b> 경찰이 1명씩 늘어나요 (위에 남은 라운드가 보여요). 그 전에 동료를 늘리고 벽을 세워 두세요!<br>• 이제 <b>📡 가짜 신호 유인</b>(🧸+📡로 경찰 1명을 미끼 쪽으로)과 <b>🔄 야시장 3:1 교환</b>도 쓸 수 있어요. 자세한 건 "규칙"에 있어요.<br>• 도망자가 모두 잡히면 탈락, <b>마지막까지 남은 팀</b>이 이겨요.<br>이 판을 그대로 계속해도 되고, 새 게임을 시작해도 돼요.`,free:true,btns:[['이 판 계속하기',()=>{TUT=null;S.tutorial=false;save();render()}],['🎲 새 게임',()=>{resetSession();TUT=null;S=null;showScreen('setup')}]]}
+ {h:'달빛 마을 숨바꼭질!',t:'경찰을 피해 끝까지 살아남아요.',pic:'intro',btn:'시작하기'},
+ {h:'① 5가지 마을 자원',t:'멈춘 칸의 자원을 1장 얻어요.',pic:'map',glow:['#board'],btn:'다음'},
+ {h:'② 경찰은 최단 길 추격',t:'<b>노란 화살표</b> = 다음 이동 칸!',pic:'police',glow:['.police'],btn:'다음'},
+ {h:'③ 위험한 도망자 (!)',t:'경찰 바로 옆! 지금 피해야 해요.',pic:'danger',glow:['.runner.p0'],btn:'다음'},
+ {h:'④ 주사위 굴리기',t:'오른쪽 <b>🎲 버튼</b>을 누르세요!',pic:'diceDiff',glow:['#btnRoll'],allow:['roll'],on:'rolled'},
+ {h:'5 − 2 = 3칸 이동!',t:'위험한 <b>! 도망자</b>를 누르세요.',pic:'pickRunner',glow:['.runner.can'],allow:['select'],only:1,on:'selected'},
+ {h:'⑤ 초록 칸으로 3칸 이동!',t:'경찰·경찰서 통과 ⭕ · 뒤로 ↩',pic:'walk',allow:['select','move'],only:1,on:'moved'},
+ {h:'자원 1장 획득!',t:'오른쪽 내 자원 표를 확인해요.',pic:'gain',glow:['#pl0'],btn:'다음'},
+ {h:'⑥ 벽 세우기 (🧱+🪨+⚙️)',t:'<b>벽 세우기</b> → 노란 점선 클릭!',pic:'wall',glow:['#btnWall'],allow:['wall'],on:'wall'},
+ {h:'길 막기 성공!',t:'경찰이 돌아가요! <b>차례 끝</b> 클릭.',pic:'detour',glow:['#btnEnd'],allow:['end'],on:'ended'},
+ {h:'파도 팀 차례…',t:'같은 눈 = 내 모든 칸 자원 +1!',pic:'doubleCpu',on:'policeReady'},
+ {h:'⑦ 경찰 출동!',t:'버튼을 눌러 1칸 이동을 봐요.',pic:'policeMove',glow:['.police'],btn:'🚓 경찰 움직이기',act:()=>runPolice(),on:'roundStart'},
+ {h:'라운드 2! 내 차례',t:'다시 <b>🎲 주사위</b>를 굴리세요!',pic:'rollAgain',glow:['#btnRoll'],allow:['roll'],on:'rolled'},
+ {h:'4, 4 같은 눈 보너스!',t:'내 도망자 칸 자원 모두 +1!',pic:'doubleMe',glow:['#pl0'],btn:'다음'},
+ {h:'⑧ 동료 합류 (5종×2)',t:'<b>➕ 동료 합류</b> → 하얀 빈칸 클릭!',pic:'recruit',glow:['#btnBuy'],allow:['buy'],on:'bought',enter:()=>{TYPES.forEach(t=>S.players[0].res[t]=Math.max(2,S.players[0].res[t]))}},
+ {h:'준비 완료! 🎉',t:'마지막까지 살아남는 팀이 우승!',pic:'summary',cards:[['🧸+📡','가짜 신호','경찰 1명 유인'],['같은 자원 ×3','🔄 3:1 교환','원하는 자원 1장'],['15~20R마다','🚓 경찰 증원','벽·동료 미리 준비']],free:true,btns:[['이 판 계속하기',()=>{TUT=null;S.tutorial=false;save();render()}],['🎲 새 게임',()=>{resetSession();TUT=null;S=null;showScreen('setup')}]]}
 ];
 function startTutorial(){
   resetSession();
@@ -2235,6 +2401,7 @@ function startTutorial(){
   S.cur=0;S.phase='roll';S.forced=[[5,2],[3,3],[4,4]];
   S.log=['📘 튜토리얼 시작'];
   TUT={i:0};busy=false;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
+  const tb=$('#tutBox');if(tb)tb.dataset.k='';
   initBoardDOM();showScreen('game');tutEnter();
 }
 function tutEnter(){const st=STEPS[TUT.i];if(st.enter)st.enter();if(st.free){TUT.free=true;S.tutorial=false}render()}
@@ -2247,8 +2414,11 @@ function renderTut(){
   const st=STEPS[TUT.i];box.classList.add('on');
   let btns='';if(st.btn)btns=`<button class="primary" onclick="tutBtn()">${st.btn}</button>`;
   if(st.btns)btns=st.btns.map((b,k)=>`<button class="${k?'primary':''}" onclick="STEPS[${TUT.i}].btns[${k}][1]()">${b[0]}</button>`).join('');
-  if(!st.btns)btns+='<button class="quit" onclick="toMenu()">튜토리얼 그만하기</button>';
-  const html=`<div class="step">튜토리얼 ${TUT.i+1} / ${STEPS.length}</div>${st.t}<div class="btns">${btns}</div>`;
+  if(!st.btns)btns+='<button class="quit" onclick="toMenu()">그만하기</button>';
+  const pct=Math.round((TUT.i+1)/STEPS.length*100);
+  const cards=st.cards?`<div class="tut-cards">${st.cards.map(([ico,title,sub])=>`<div class="tut-mini"><span class="tm-ico">${ico}</span><b>${title}</b>${sub}</div>`).join('')}</div>`:'';
+  const html=`<div class="tut-head"><span class="step">튜토리얼 ${TUT.i+1} / ${STEPS.length}</span><span class="tut-prog"><i style="width:${pct}%"></i></span></div>`
+    +`<div class="tut-wrap"><div class="tut-pic">${tutArt(st.pic)}</div><div class="tut-body"><div class="tut-h">${st.h}</div><p class="tut-p">${st.t}</p>${cards}<div class="btns">${btns}</div></div></div>`;
   if(box.dataset.k!==String(TUT.i)){box.dataset.k=String(TUT.i);box.innerHTML=html}
   if(!TUT.free)for(const s of (st.glow||[]))document.querySelectorAll(s).forEach(el=>el.classList.add('glow'));
 }
