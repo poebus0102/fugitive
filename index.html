@@ -913,7 +913,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
           <li>경찰끼리는 다른 도망자를 나눠 쫓으며 겹치지 않으려 해요.</li>
           <li><b>바로 옆 도망자를 지나칠 때?</b> ① 가짜 신호에 배정됐거나, ② 사이에 벽이 있거나(헬기 제외), ③ 같은 거리에 도망자가 둘 이상이라 <b>차례가 더 뒤인(후) 팀</b>을 먼저 잡는 경우예요!</li>
           <li>증원: <b>10라운드마다</b> 1명씩 (보통 🚓 순찰차, 어려움 🚐 기동대 → 🚁 헬기 교대) 출동해요.</li></ul></div>
-        <div class="rcard wide"><h4>🏆 승리</h4><p>도망자가 모두 잡히면 탈락. 마지막까지 도망자가 남은 팀이 이겨요.</p>
+        <div class="rcard wide"><h4>🏆 승리</h4><p>도망자가 모두 잡히면 탈락해요. 마지막 경찰 차례에 여러 팀이 함께 전멸하면 보유 자원이 가장 많은 팀이 이기고, 자원도 같으면 공동 승리예요.</p>
           <p class="ai-tip">💡 "경찰 생각 보기"를 켜면 경찰이 노리는 도망자(점선 동그라미)와 다음 칸(화살표 · 🚓노랑 🚐주황 🚁하늘 점선)이 보여요. <b>!</b> = 다음 경찰 차례에 태그될 수 있어요.</p></div>
       </div>
     </div>
@@ -1420,12 +1420,14 @@ function capture(cell,p){
   playSfx('capture');
   return true;
 }
+function resourceTotal(i){return TYPES.reduce((sum,t)=>sum+(Number(S.players[i].res&&S.players[i].res[t])||0),0)}
 function checkElim(){
   const out=[];
   S.players.forEach((p,i)=>{if(p.alive&&!myRunners(i).length){p.alive=false;out.push(i);log(`❌ ${dname(i)} 탈락!`)}});
   const alive=S.players.map((p,i)=>i).filter(i=>S.players[i].alive);
   if(alive.length<=1&&S.phase!=='over'){
-    S.phase='over';const w=alive.length?alive:out;
+    S.phase='over';let w=alive;
+    if(!alive.length&&out.length){const maxRes=Math.max(...out.map(resourceTotal));w=out.filter(i=>resourceTotal(i)===maxRes);log(`⚖️ 같은 경찰 차례에 전멸! 보유 자원 ${maxRes}장으로 승자를 정했어요.`)}
     S.winners=w;log(`🏆 ${w.map(dname).join(', ')} ${w.length>1?'공동 승리':'승리'}!`);
     try{localStorage.removeItem(SAVE_KEY)}catch(e){}
     clearTimeout(overTimer);const tok=gameToken;
@@ -1449,8 +1451,7 @@ async function runPolice(){
       const n=pick(opts);p.cell=n;
       let stop=false;
       if(capture(n,p)){
-        stop=true;checkElim();
-        if(S.phase==='over'){busy=false;render();return}   // 승부가 났으면 남은 경찰은 움직이지 않음
+        stop=true;
       }else{
         const bi=S.baits.findIndex(b=>b.cell===n);
         if(bi>=0){S.baits.splice(bi,1);log(`[신호] ${PTYPE[p.type].i} 경찰이 가짜 신호에 속았다!`);showToast(pick(['가짜 신호에 출동!','인형 전파기에 속았다!']),'t-bait');playSfx('bait');stop=true}
