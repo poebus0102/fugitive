@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>도망자 2.1</title>
+<title>도망자 2.2</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -885,7 +885,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
         <div class="rcard"><h4>🗺️ 준비</h4><ul>
           <li>맵은 육각 타일! 2~3명 <b>19칸 정육각(R=2)</b>, 4~6명 <b>31칸 둥근 육각</b>이며 정중앙 1칸이 경찰서예요. 경찰 🚓 1명이 가운데에서 시작해요.</li>
           <li>나머지 칸마다 마을 랜드마크 자원: 벽돌(벽돌 가마터) · 콘크리트(콘크리트 사일로) · 철(강철 제련소) · 인형(인형 천막관) · 전파기(전파 관제탑)</li>
-          <li><b>2~3명</b>은 팀마다 도망자 <b>2명</b>(1→…→끝→…→1), <b>4~6명</b>은 팀마다 도망자 <b>1명</b>(1→…→끝)을 빈칸에 놓아요.</li>
+          <li>모든 팀이 도망자 <b>1명</b>씩 빈칸에 놓아요. 팀 순서대로 한 번씩 배치해요.</li>
           <li>모두 벽돌 1장, 콘크리트 1장, 철 1장씩 가지고 시작해요.</li></ul></div>
         <div class="rcard"><h4>🎲 내 차례</h4><ol>
           <li>주사위 2개를 굴려 <b>큰 수 − 작은 수</b>만큼 도망자 1명을 <b>한 칸씩 직접</b> 이웃한 6방향 육각 칸으로 움직여요. (이동 중 <b>↩ 한 칸 뒤로</b> 가능)</li>
@@ -1561,9 +1561,9 @@ function newGame(cfg,mode){
   resetSession();TUT=null;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
   const rad=cfg.length>=4?3:2,H=hexLayout(rad);
   S=newState(cfg.map((c,i)=>mkPlayer(c.name,i,c.cpu)),randomBoard(rad),mode,rad);
-  const n=cfg.length,q=[];for(let i=0;i<n;i++)q.push(i);if(n<=3)for(let i=n-1;i>=0;i--)q.push(i);
+  const n=cfg.length,q=[];for(let i=0;i<n;i++)q.push(i);
   S.setupQueue=q;S.cur=q[0];
-  log(`게임 시작! (${H.V}칸 ${rad===3?'둥근 육각':'정육각'} · ${S.mode==='hard'?'어려움 · 특수 경찰':'보통'} · 팀당 ${n>=4?1:2}명) ${n>=4?'첫 팀→…→끝 순서로 도망자를 1명씩 놓으세요.':'첫 팀→…→끝→…→첫 팀 순서로 도망자를 2명씩 놓으세요.'}`);
+  log(`게임 시작! (${H.V}칸 ${rad===3?'둥근 육각':'정육각'} · ${S.mode==='hard'?'어려움 · 특수 경찰':'보통'} · 팀당 도망자 1명) 첫 팀부터 마지막 팀까지 차례대로 놓으세요.`);
   initBoardDOM();showScreen('game');render();save();setupTurn();
 }
 function setupTurn(){
@@ -2157,7 +2157,7 @@ function quickHelpHTML(human,legal){
   if(!S)return '';
   if(S.phase==='over')return '<div class="qh-h">🏆 축제가 끝났어요</div><p style="margin:2px 0 0">판 보기로 결과를 보거나, 새 게임을 시작할 수 있어요.</p>';
   if(!human)return '<div class="qh-h">⏳ 잠시 기다려 주세요</div><p style="margin:2px 0 0">컴퓨터나 경찰이 차례를 진행하는 중이에요.</p>';
-  if(S.phase==='setup')return `<div class="qh-h">📍 준비 단계</div><ul><li>가운데 🚨 경찰서를 뺀 <b>하얀 테두리 빈칸</b>에 내 도망자를 놓으세요.</li><li>모든 팀이 ${S.players.length>=4?1:2}명씩 놓으면 1라운드가 시작돼요!</li></ul>`;
+  if(S.phase==='setup')return `<div class="qh-h">📍 준비 단계</div><ul><li>가운데 🚨 경찰서를 뺀 <b>하얀 테두리 빈칸</b>에 내 도망자를 놓으세요.</li><li>모든 팀이 1명씩 놓으면 1라운드가 시작돼요!</li></ul>`;
   if(S.phase==='roll')return '<div class="qh-h">① 🎲 주사위 굴리기</div><ul><li>노란색 <b>[🎲 주사위 굴리기]</b> 버튼을 누르세요.</li><li><b>두 눈의 차이</b>만큼 한 칸씩 이동하고, <b>같은 수</b>가 나오면 내 도망자가 있는 모든 자원 칸에서 1장씩 얻어요!</li></ul>';
   if(S.phase==='move'){
     const d=diff(),wRun=UI.walk&&S.runners.find(r=>r.id===UI.walk.id);
@@ -2432,7 +2432,7 @@ function renderOnline(){
   $('#onlModeSeg').innerHTML=[['normal','보통'],['hard','어려움']].map(([m,l])=>`<button type="button" class="${NET.mode===m?'sel':''}" onclick="NET.mode='${m}';renderOnline()">${l}</button>`).join('');
   if(!inLobby)return;
   $('#onlCode').textContent=NET.code||'----';
-  const n=NET.slots.length,sz=n>=4?'31칸 둥근 육각(1명 시작)':'19칸 정육각(2명 시작)';
+  const n=NET.slots.length,sz=n>=4?'31칸 둥근 육각(1명 시작)':'19칸 정육각(1명 시작)';
   $('#onlBoardInfo').textContent=`현재 ${n} / 6명 · ${sz} · ${NET.mode==='hard'?'어려움(특수 경찰)':'보통'}`;
   $('#onlHostBtns').style.display=NET.isHost?'flex':'none';
   $('#onlLobbyModeSeg').innerHTML=[['normal','보통'],['hard','어려움']].map(([m,l])=>`<button type="button" class="${NET.mode===m?'sel':''}" onclick="netSetMode('${m}')">${l}</button>`).join('');
@@ -2770,7 +2770,7 @@ function resumeGame(){
 }
 let setupCfg={n:4,mode:'normal',list:CNAME.map((name,i)=>({name,cpu:i>0}))};
 function renderSetup(){
-  const isBig=setupCfg.n>=4,sp=10,cells=isBig?31:19,mw=isBig?42:24,startRun=isBig?1:2;
+  const isBig=setupCfg.n>=4,sp=10,cells=isBig?31:19,mw=isBig?42:24,startRun=1;
   $('#segCount').innerHTML=[2,3,4,5,6].map(n=>`<button class="${setupCfg.n===n?'sel':''}" onclick="setupCfg.n=${n};renderSetup()">${n}명 (${n>=4?'31칸':'19칸'})</button>`).join('');
   $('#segMode').innerHTML=[['normal','보통'],['hard','어려움 · 특수 경찰']].map(([m,l])=>`<button class="${setupCfg.mode===m?'sel':''}" onclick="setupCfg.mode='${m}';renderSetup()">${l}</button>`).join('');
   const mn=$('#modeNote');
