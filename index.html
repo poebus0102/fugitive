@@ -1009,6 +1009,13 @@ button.primary:hover:not(:disabled){background:#ffd75a}
   </div>
 </div>
 
+<style>
+/* 화면의 남는 세로 공간을 보드에 쓰고, 짧은 화면에서는 자동으로 축소 */
+@media (min-width:1200px){
+  .layout{max-width:1120px}
+  #boardWrap{width:min(600px,94vw,calc(100vh - 200px))}
+}
+</style>
 <script>
 // ===== 기본 데이터 =====
 const TYPES=['brick','concrete','iron','doll','radio'];
