@@ -102,7 +102,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
 /* 옆 패널: 분필 종이 한 장 */
 #side{width:min(460px,94vw);background:var(--chalk);color:var(--ink);border-radius:10px;overflow:hidden}
-#side section{padding:16px 18px}
+#side section{padding:10px 12px}
 #side section+section{border-top:2px dashed #c6cac2}
 #side h3{margin:0 0 6px;font-size:14px;color:var(--muted)}
 #turnBand{padding:12px 18px;background:var(--ink);color:var(--chalk);display:flex;align-items:center;gap:10px;font-size:22px}
@@ -580,6 +580,17 @@ button.primary:hover:not(:disabled){background:#ffd75a}
 .rcell.zero{opacity:.48;background:#f2f0ea}
 .rcell.zero .rc-v{color:#6b7280;font-weight:700}
 .rcell.hot{background:#fff3b0;border-color:#d9a800;box-shadow:0 0 0 1.5px #d9a800;opacity:1}
+#players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+#players .pl{padding:5px 6px}
+#players .pl-top{gap:5px}
+#players .pl-top .char-ava{width:23px;height:26px}
+#players .pl-top .nm{font-size:12px}
+#players .pl-top .pl-cnt{font-size:11px}
+#players .rs-grid{gap:3px;margin-top:4px}
+#players .rcell{padding:2px 1px}
+#players .rcell .rc-n{font-size:9px}
+#players .rcell .rc-v{font-size:13px}
+@media (max-width:640px){#players{grid-template-columns:1fr}}
 #players.compact .pl{padding:6px 8px}
 #players.compact .pl-top{gap:6px}
 #players.compact .pl-top .nm{min-width:0;flex:1;font-size:14px}
@@ -816,7 +827,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
     <div id="side">
       <div id="turnBand" class="display"></div>
       <div id="phaseBar"></div>
-      <section><h3>플레이어 · 보유 자원 <small style="font-weight:500;margin-left:4px">(벽: 벽돌·콘크리트·철 / 신호: 인형·전파기)</small></h3><div id="players"></div></section>
+      <section><h3>플레이어 · 보유 자원</h3><div id="players"></div></section>
       <section>
         <div id="hintBox" class="hint-card">
           <div id="hint"></div>
