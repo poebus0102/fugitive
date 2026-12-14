@@ -122,8 +122,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .pl .rs{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
 .pl .rs span{white-space:nowrap}
 .tag{font-size:11px;background:#d9dcd4;border-radius:5px;padding:1px 6px;margin-left:5px;font-weight:700;vertical-align:2px}
-#log{max-height:180px;overflow:auto;font-size:13px;line-height:1.6;color:#3e454e}
-#log div{padding:2px 0}
 .glow{animation:glow 1s infinite alternate}
 @keyframes glow{from{box-shadow:0 0 0 3px var(--tape)}to{box-shadow:0 0 0 8px rgba(246,196,25,.35)}}
 .modal{position:fixed;inset:0;background:rgba(20,23,28,.7);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
@@ -818,6 +816,7 @@ button.primary:hover:not(:disabled){background:#ffd75a}
     <div id="side">
       <div id="turnBand" class="display"></div>
       <div id="phaseBar"></div>
+      <section><h3>플레이어 · 보유 자원 <small style="font-weight:500;margin-left:4px">(벽: 벽돌·콘크리트·철 / 신호: 인형·전파기)</small></h3><div id="players"></div></section>
       <section>
         <div id="hintBox" class="hint-card">
           <div id="hint"></div>
@@ -840,8 +839,6 @@ button.primary:hover:not(:disabled){background:#ffd75a}
         </div>
         <div id="tradePanel"></div>
       </section>
-      <section><h3>플레이어 · 보유 자원 <small style="font-weight:500;margin-left:4px">(벽: 벽돌·콘크리트·철 / 신호: 인형·전파기)</small></h3><div id="players"></div></section>
-      <section><h3>기록</h3><div id="log"></div></section>
     </div>
   </div>
 </div>
@@ -1065,7 +1062,7 @@ function nextFirst(prev){
   return Math.max(0,S.players.findIndex(p=>p.alive));
 }
 const dname=p=>`<b style="color:${COLORS_TXT[p]||COLORS[p]}">${esc(S.players[p].name)}</b>`;
-function log(t){S.log.unshift(t);if(S.log.length>80)S.log.pop()}
+function log(){}
 function save(){if(S&&!TUT&&!NET.active&&S.phase!=='over'){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S))}catch(e){}}}
 function addPolice(cell,type){const p={id:S.nid++,cell,type:PTYPE[type]?type:'patrol'};S.police.push(p);return p}
 
@@ -1517,7 +1514,7 @@ function newState(players,board,mode='normal',rad){
   const H=hexLayout(rad);
   return{rad,players,board,mode,spawnEvery:10,spawnCount:0,
     police:[{id:1,cell:H.center,type:'patrol'}],baits:[],baitUsed:false,
-    runners:[],walls:{},round:1,first:0,cur:0,phase:'setup',dice:null,log:[],nid:2,setupQueue:[],forced:[],winners:null,
+    runners:[],walls:{},round:1,first:0,cur:0,phase:'setup',dice:null,nid:2,setupQueue:[],forced:[],winners:null,
     stats:newGStats()};
 }
 // 예전 저장 파일 → 새 구조로 (망가졌으면 null)
@@ -1545,7 +1542,7 @@ function migrateState(s){
   const validEdges=new Set(allEdges(rad)),w={};
   Object.keys(s.walls).forEach(k=>{if(s.walls[k]&&validEdges.has(k))w[k]=true});
   s.walls=w;
-  if(!Array.isArray(s.log))s.log=[];
+  delete s.log;
   if(!Array.isArray(s.setupQueue))s.setupQueue=[];
   if(!Array.isArray(s.forced))s.forced=[];
   if(!Number.isInteger(s.round)||s.round<1)s.round=1;
@@ -2366,7 +2363,6 @@ function render(){
   $('#players').innerHTML=S.players.map((pl,i)=>`<div class="pl ${i===S.cur&&!copTurn&&S.phase!=='over'?'cur':''} ${pl.alive?'':'out'}" id="pl${i}" style="--pc:${COLORS[i]}">
     <div class="pl-top">${charAvaHTML(i,pl.name)}<span class="nm">${esc(pl.name)}${pl.cpu?'<span class="tag">컴</span>':''}${NET.active&&i===NET.seat?'<span class="me-badge">나</span>':''}${S.phase!=='setup'&&S.phase!=='over'&&i===S.first&&pl.alive?'<span class="first-badge" title="이번 라운드 먼저 시작하는 팀">🚩 선</span>':''}${pl.alive?'':'<span class="out-badge">탈락</span>'}${NET.active&&NET.offline.has(i)?'<span class="off-badge">연결 끊김</span>':''}${NET.active&&NET.isHost&&NET.offline.has(i)&&!pl.cpu&&S.phase!=='over'?`<button type="button" class="net-cpu-btn" onclick="netHandToCpu(${i})">🤖 컴 전환</button>`:''}</span><span class="pl-cnt">도망자 <b>${myRunners(i).length}</b>명</span></div>
     <div class="rs-grid">${TYPES.map(t=>{const v=pl.res[t]||0;const hCls=(hotOn&&i===S.cur&&v>=3)?' hot':(v===0?' zero':'');return `<div class="rcell${hCls}" style="--rc:${RES[t].c};--rbg:${RES[t].bg}" title="${RES[t].p} · ${RES[t].n} ${v}장"><span class="rc-n">${RES[t].n}</span><span class="rc-v">${v}</span></div>`}).join('')}</div></div>`).join('');
-  $('#log').innerHTML=S.log.slice(0,40).map(x=>`<div>${x}</div>`).join('');
   const lg=`<div class="lg-group"><span class="lg-t">말 · 기호</span><span class="chip"><span class="lg-ico">${policeSVG('patrol')}</span>순찰(1칸)</span><span class="chip"><span class="lg-ico">${policeSVG('swat')}</span>기동2(2칸)</span><span class="chip"><span class="lg-ico">${policeSVG('heli')}</span>헬기(벽 무시)</span><span class="chip">신호 미끼</span><span class="chip"><span class="dg">!</span> 태그 위험</span><span class="chip wallc">🚧 벽 ${wc}/${mw}</span></div>`
     +`<div class="lg-group"><span class="lg-t">경찰 생각 보기</span><span class="chip"><span class="ring"></span> 노리는 목표</span><span class="chip"><span class="ln" style="--lc:${PTYPE.patrol.c}"></span> 순찰 다음 칸</span><span class="chip"><span class="ln" style="--lc:${PTYPE.swat.c}"></span> 기동대</span><span class="chip"><span class="ln dash" style="--lc:${PTYPE.heli.c}"></span> 헬기</span></div>`;
   if(BOARD.legend!==lg){BOARD.legend=lg;$('#legend').innerHTML=lg}
@@ -2957,7 +2953,6 @@ function startTutorial(){
   S.tutorial=true;
   addRunner(0,4);addRunner(0,18);addRunner(1,0);addRunner(1,15);
   S.cur=0;S.phase='roll';S.forced=[[5,2],[3,3],[4,4]];
-  S.log=['📘 튜토리얼 시작'];
   TUT={i:0};busy=false;UI={mode:null,sel:null,walk:null,tradeFrom:null,hoverEdge:null,hoverCell:null,quickHelp:UI.quickHelp};
   const tb=$('#tutBox');if(tb)tb.dataset.k='';
   initBoardDOM();showScreen('game');tutEnter();
